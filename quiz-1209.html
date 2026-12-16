@@ -169,7 +169,35 @@
   </section>
 
   <section id="exams">
-    <h2>📝 課堂必考例題 &amp; 2024 歷屆考古完整詳解</h2>
+    <h2>📝 課堂必考例題 &amp; 2024–2026 歷屆考古完整詳解</h2>
+
+    <details open>
+      <summary>🆕 2026/12/16 今日小考實題與完整詳解：MIMO 系統 $G(j\omega)$ 奇異值計算（Singular Values）</summary>
+      <p><strong>題目（16/Dec/2026 今日小考）：</strong>Find the singular values of $G(s) = \begin{bmatrix} \frac{1}{s+1} &amp; 0 \\ 0 &amp; \frac{1}{s+2} \end{bmatrix}$ for $s = j\omega$ when $\omega = 0$ and $\omega = 10$.</p>
+      <ol>
+        <li><strong>(1) 代入 $s = j\omega$ 並分母有理化</strong>：
+          $$G(j\omega) = \begin{bmatrix} \frac{1}{1+j\omega} &amp; 0 \\ 0 &amp; \frac{1}{2+j\omega} \end{bmatrix} = \begin{bmatrix} \frac{1-j\omega}{1+\omega^2} &amp; 0 \\ 0 &amp; \frac{2-j\omega}{4+\omega^2} \end{bmatrix}$$</li>
+        <li><strong>(2) 當 $\omega = 0$ 時</strong>：
+          $$A = G(0) = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix} \implies A^*A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; \frac{1}{4} \end{bmatrix} \implies \lambda(A^*A) = 1,\ 0.25$$
+          取平方根得奇異值：
+          $$\sigma(A) = \sqrt{\lambda(A^*A)} = \mathbf{1,\ 0.5}$$</li>
+        <li><strong>(3) 當 $\omega = 10$ 時</strong>：
+          $$A = G(j10) = \begin{bmatrix} \frac{1-j10}{1+100} &amp; 0 \\ 0 &amp; \frac{2-j10}{4+100} \end{bmatrix} = \begin{bmatrix} \frac{1-j10}{101} &amp; 0 \\ 0 &amp; \frac{2-j10}{104} \end{bmatrix}$$
+          計算共軛轉置乘積 $A^*A$（注意 $\left|\frac{1-j10}{101}\right|^2 = \frac{1^2+10^2}{101^2} = \frac{101}{101^2} = \frac{1}{101}$、$\left|\frac{2-j10}{104}\right|^2 = \frac{2^2+10^2}{104^2} = \frac{104}{104^2} = \frac{1}{104}$）：
+          $$A^*A = \begin{bmatrix} \frac{1}{101} &amp; 0 \\ 0 &amp; \frac{1}{104} \end{bmatrix} \implies \lambda(A^*A) = \frac{1}{101},\ \frac{1}{104}$$
+          取平方根得奇異值：
+          $$\sigma(A) = \sqrt{\lambda(A^*A)} = \frac{1}{\sqrt{101}},\ \frac{1}{\sqrt{104}} \approx \mathbf{0.0995,\ 0.0981}$$</li>
+      </ol>
+      <div class="ans-box"><strong>速算驗證口訣：</strong>對角矩陣的奇異值即為各對角元素在 $s=j\omega$ 下的複數絕對值 $\sigma_i(G(j\omega)) = |g_{ii}(j\omega)|$！$\omega=0$ 時 $\bar{\sigma}=1,\ \underline{\sigma}=0.5$；$\omega=10$ 時 $\bar{\sigma}=\frac{1}{\sqrt{101}}\approx 0.0995,\ \underline{\sigma}=\frac{1}{\sqrt{104}}\approx 0.0981$。</div>
+      <details style="margin-top:8px;">
+        <summary>📎 今日小考黑板實拍圖檔（3 張）</summary>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;">
+          <img src="上課黑板pic/261216小考/219148_0.jpg" alt="261216小考 219148_0.jpg" style="width:100%;border-radius:8px;border:1px solid #cbd5e1;" loading="lazy">
+          <img src="上課黑板pic/261216小考/219149_0.jpg" alt="261216小考 219149_0.jpg" style="width:100%;border-radius:8px;border:1px solid #cbd5e1;" loading="lazy">
+          <img src="上課黑板pic/261216小考/219150_0.jpg" alt="261216小考 219150_0.jpg" style="width:100%;border-radius:8px;border:1px solid #cbd5e1;" loading="lazy">
+        </div>
+      </details>
+    </details>
 
     <details open>
       <summary>例題 1（12/09 黑板必考）：驗證 Parseval 定理 — $u(t)=e^{-t},\ y(t)=e^{-2t}\ (t\ge 0)$ + 延伸變體</summary>
