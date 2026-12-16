@@ -172,52 +172,138 @@
     <h2>📝 課堂必考例題 &amp; 2024 歷屆考古完整詳解</h2>
 
     <details open>
-      <summary>例題 1（12/09 黑板必考）：驗證 Parseval 定理 — $u(t)=e^{-t},\ y(t)=e^{-2t}\ (t\ge 0)$</summary>
+      <summary>例題 1（12/09 黑板必考）：驗證 Parseval 定理 — $u(t)=e^{-t},\ y(t)=e^{-2t}\ (t\ge 0)$ + 延伸變體</summary>
       <p><strong>題目：</strong>設 $u(t)=e^{-t},\ y(t)=e^{-2t}$（$t\ge 0$，且 $t&lt;0$ 為 $0$），分別以時域與頻域計算內積驗證 Parseval 定理。</p>
       <ol>
-        <li><strong>時域直接積分</strong>：
-          $$\int_0^\infty u(t)y(t)\,dt = \int_0^\infty e^{-3t}\,dt = \left[-\frac{1}{3}e^{-3t}\right]_0^\infty = \frac{1}{3}$$</li>
-        <li><strong>轉至頻域（令 $s = j\omega$）</strong>：
-          $$\hat{u}(j\omega) = \frac{1}{1+j\omega} \implies \hat{u}^*(j\omega) = \frac{1}{1-j\omega}, \qquad \hat{y}(j\omega) = \frac{1}{2+j\omega}$$</li>
-        <li><strong>頻域積分（部分分式拆解）</strong>：
-          $$\int_{-\infty}^\infty \hat{u}^*(j\omega)\hat{y}(j\omega)\,d\omega = \int_{-\infty}^\infty \frac{1}{(1-j\omega)(2+j\omega)}\,d\omega = \frac{1}{3}\int_{-\infty}^\infty \left(\frac{1}{1-j\omega}+\frac{1}{2+j\omega}\right)d\omega$$
-          有理化分母（虛部為奇函數積分 $=0$）：
-          $$= \frac{1}{3}\int_{-\infty}^\infty \left(\frac{1}{1+\omega^2} + \frac{2}{4+\omega^2}\right)d\omega = \frac{1}{3}\left[\tan^{-1}(\omega) + \tan^{-1}\!\left(\frac{\omega}{2}\right)\right]_{-\infty}^{\infty} = \frac{1}{3}(\pi + \pi) = \frac{2\pi}{3}$$</li>
+        <li><strong>時域直接積分（Time-domain Inner Product）</strong>：
+          $$\int_0^\infty u(t)y(t)\,dt = \int_0^\infty e^{-t}e^{-2t}\,dt = \int_0^\infty e^{-3t}\,dt = \left[-\frac{1}{3}e^{-3t}\right]_0^\infty = \frac{1}{3}$$</li>
+        <li><strong>轉至頻域（Fourier Transform，令 $s = j\omega$）</strong>：
+          $$\hat{u}(j\omega) = \int_0^\infty e^{-t}e^{-j\omega t}\,dt = \frac{1}{1+j\omega} \implies \hat{u}^*(j\omega) = \frac{1}{1-j\omega}, \qquad \hat{y}(j\omega) = \frac{1}{2+j\omega}$$</li>
+        <li><strong>部分分式拆解（Partial Fraction Expansion）</strong>：
+          $$\frac{1}{(1-j\omega)(2+j\omega)} = \frac{A}{1-j\omega} + \frac{B}{2+j\omega}$$
+          <ul>
+            <li>代入 $j\omega = 1$ 得：$A = \dfrac{1}{2+1} = \dfrac{1}{3}$</li>
+            <li>代入 $j\omega = -2$ 得：$B = \dfrac{1}{1-(-2)} = \dfrac{1}{3}$</li>
+          </ul>
+          故被積函數可寫為：$\dfrac{1}{3}\left(\dfrac{1}{1-j\omega} + \dfrac{1}{2+j\omega}\right)$。</li>
+        <li><strong>有理化分母與奇偶函數化簡（Rationalization &amp; Odd-Function Cancellation）</strong>：
+          $$\frac{1}{1-j\omega} = \frac{1+j\omega}{1+\omega^2} = \underbrace{\frac{1}{1+\omega^2}}_{\text{偶函數}} + j\underbrace{\frac{\omega}{1+\omega^2}}_{\text{奇函數}}, \qquad \frac{1}{2+j\omega} = \frac{2-j\omega}{4+\omega^2} = \underbrace{\frac{2}{4+\omega^2}}_{\text{偶函數}} - j\underbrace{\frac{\omega}{4+\omega^2}}_{\text{奇函數}}$$
+          因為積分區間 $(-\infty,\infty)$ 對稱於原點，<strong>奇函數虛部積分必為 $0$</strong>，套用標準積分公式 $\int_{-\infty}^\infty \frac{a}{a^2+\omega^2}\,d\omega = \left[\tan^{-1}\!\left(\frac{\omega}{a}\right)\right]_{-\infty}^\infty = \pi$（$a&gt;0$）：
+          $$\int_{-\infty}^\infty \hat{u}^*(j\omega)\hat{y}(j\omega)\,d\omega = \frac{1}{3}\int_{-\infty}^\infty \left(\frac{1}{1+\omega^2} + \frac{2}{4+\omega^2}\right)d\omega = \frac{1}{3}\left[\tan^{-1}(\omega) + \tan^{-1}\!\left(\frac{\omega}{2}\right)\right]_{-\infty}^{\infty} = \frac{1}{3}(\pi + \pi) = \frac{2\pi}{3}$$</li>
       </ol>
       <div class="ans-box"><strong>驗證結論：</strong>$\frac{1}{2\pi}\int_{-\infty}^\infty \hat{u}^*\hat{y}\,d\omega = \frac{1}{2\pi}\cdot\frac{2\pi}{3} = \frac{1}{3} = \int_0^\infty u(t)y(t)\,dt$，完全吻合！</div>
+
+      <div class="callout info">
+        <strong>🔥 延伸變體（12/09 必考計算）：$u(t)=e^{-\sigma t}\ (t\ge 0,\ \sigma&gt;0)$ 之 $L_1 / L_2 / L_\infty$ 範數對照</strong>
+        <p style="margin:6px 0;">若題目改求單一訊號的能量範數 $\|u\|_2$，直接利用 $\|u\|_2^2 = \langle u, u\rangle$：</p>
+        $$\|e^{-\sigma t}\|_2 = \sqrt{\int_0^\infty e^{-2\sigma t}\,dt} = \frac{1}{\sqrt{2\sigma}} \quad \Longleftrightarrow \quad \text{頻域驗算：}\sqrt{\frac{1}{2\pi}\int_{-\infty}^\infty \frac{1}{\sigma^2+\omega^2}\,d\omega} = \sqrt{\frac{1}{2\pi}\cdot\frac{\pi}{\sigma}} = \frac{1}{\sqrt{2\sigma}}$$
+        <table>
+          <thead><tr><th>訊號範數 (Signal Norm)</th><th>定義公式</th><th>$u(t)=e^{-\sigma t}\ (t\ge 0,\ \sigma&gt;0)$ 結果</th></tr></thead>
+          <tbody>
+            <tr><td><strong>$L_1$ Norm</strong>（總面積）</td><td>$\|u\|_1 = \int_0^\infty |u(t)|\,dt$</td><td>$\frac{1}{\sigma}$</td></tr>
+            <tr><td><strong>$L_2$ Norm</strong>（能量開根號）</td><td>$\|u\|_2 = \sqrt{\int_0^\infty |u(t)|^2\,dt}$</td><td>$\frac{1}{\sqrt{2\sigma}}$</td></tr>
+            <tr><td><strong>$L_\infty$ Norm</strong>（峰值振幅）</td><td>$\|u\|_\infty = \sup_{t\ge 0} |u(t)|$</td><td>$1$（發生在 $t=0$）</td></tr>
+          </tbody>
+        </table>
+      </div>
     </details>
 
     <details open>
-      <summary>例題 2（2024 Quiz 11 考古詳解）：加法不確定性 $G=G_0+\Delta$ 之 RS 與 RP 充要條件推導</summary>
-      <p><strong>題目（11/Dec/2024 Quiz 11）：</strong>考慮標準負迴授系統，受控體 $G = G_0 + \Delta$，其中 $|\Delta(j\omega)| \le |H(j\omega)|\ \forall\omega$。</p>
-      <p>(1) 推導強健穩定（Robust Stability）充要條件。<br>(2) 若性能要求為 $|S(j\omega)| &lt; |M(j\omega)|\ \forall\omega$（$S=\frac{1}{1+GC}$），推導強健性能（Robust Performance）充要條件。</p>
+      <summary>例題 2（2024 Quiz 11 考古詳解）：加法不確定性 $G=G_0+\Delta$ 之 RS 與 RP 充要條件雙向證明 + 4 大模型對照</summary>
+      <p><strong>題目（11/Dec/2024 Quiz 11）：</strong>考慮標準負迴授系統，受控體 $G = G_0 + \Delta$（Additive Uncertainty），其中 $\Delta$ 穩定且 $|\Delta(j\omega)| \le |H(j\omega)|\ \forall\omega$。</p>
+      <p>(1) 推導強健穩定（Robust Stability, RS）充要條件。<br>(2) 若性能要求為 $|S(j\omega)| &lt; |M(j\omega)|\ \forall\omega$（$S=\frac{1}{1+GC}$），推導強健性能（Robust Performance, RP）充要條件。</p>
       <ol>
-        <li><strong>(1) 拉出不確定性方塊 $\Delta$ 形成 $M$-$\Delta$ 迴路</strong>：設 $w = \Delta z$（$z$ 為進入 $G_0$ 與 $\Delta$ 的訊號），令外輸入 $R=0$：
-          $$z = -C y = -C(w + G_0 z) \implies (1+CG_0)z = -Cw \implies \frac{z}{w} = -C(1+CG_0)^{-1} = -CS_0$$
-          由 <strong>Small Gain Theorem</strong>，對所有 $|\Delta(j\omega)|\le |H(j\omega)|$ 皆穩定 $\iff |-CS_0| \cdot |H| &lt; 1$：
-          <div class="math-box">$$\text{Robust Stability (RS): } |H(j\omega)C(j\omega)S_0(j\omega)| &lt; 1, \quad \forall \omega \iff \|H C S_0\|_\infty &lt; 1$$</div>
+        <li><strong>(1) 拉出不確定性方塊 $\Delta$ 形成 $M_\Delta$-$\Delta$ 迴路</strong>：設 $z$ 為控制器輸出（同時進入 $G_0$ 與 $\Delta$），$w = \Delta z$ 為不確定性輸出。令外輸入 $R=0$，列寫節點方程式：
+          $$e = -y,\qquad y = G_0 z + w,\qquad z = Ce = -C(w + G_0 z)$$
+          移項整理：$(1+CG_0)z = -Cw \implies z = -C(1+CG_0)^{-1}w = -CS_0 w$，故標稱迴路轉移函數為 $M_\Delta(s) = -C(s)S_0(s)$。
+          <ul>
+            <li><strong>充分性（Sufficiency）</strong>：若 $|H(j\omega)C(j\omega)S_0(j\omega)| &lt; 1\ \forall\omega$，則 $|\Delta C S_0| \le |H C S_0| &lt; 1$，由 <strong>Small Gain Theorem</strong> 保證閉迴路對所有允許之 $\Delta$ 皆穩定。</li>
+            <li><strong>必要性（Necessity，反證法構造最壞 $\Delta$）</strong>：若存在某頻率 $\omega_0$ 使 $|H(j\omega_0)C(j\omega_0)S_0(j\omega_0)| \ge 1$，則可構造穩定的 $\Delta(s)\in\mathcal{RH}_\infty$（滿足 $|\Delta(j\omega)|\le |H(j\omega)|$），在 $s=j\omega_0$ 處使其振幅為 $\frac{1}{|C(j\omega_0)S_0(j\omega_0)|} \le |H(j\omega_0)|$ 且相位滿足 $\angle(\Delta C S_0) = -\pi$，導致 $1 + \Delta(j\omega_0)C(j\omega_0)S_0(j\omega_0) = 0$（虛軸出現閉迴路極點），系統不穩定！</li>
+          </ul>
+          <div class="math-box">$$\text{Robust Stability (RS): } |H(j\omega)C(j\omega)S_0(j\omega)| &lt; 1\ \forall \omega \iff \|H C S_0\|_\infty &lt; 1$$</div>
         </li>
-        <li><strong>(2) 強健性能（RP）充要條件證明</strong>：性能要求 $|S| &lt; |M| \iff |M^{-1}S| &lt; 1$。將 $G = G_0 + \Delta$ 代入 $S$：
-          $$M^{-1}S = \frac{M^{-1}}{1 + C(G_0 + \Delta)} = \frac{M^{-1}S_0}{1 + \Delta C S_0}$$
-          欲使上式對所有 $|\Delta| \le |H|$ 皆滿足 $\left|\frac{M^{-1}S_0}{1 + \Delta C S_0}\right| &lt; 1$，取最壞情況（分母最小 $= 1 - |HCS_0|$，需先滿足 RS 即 $|HCS_0|&lt;1$）：
-          $$\frac{|M^{-1}S_0|}{1 - |HCS_0|} &lt; 1 \iff |M^{-1}S_0| + |HCS_0| &lt; 1, \quad \forall \omega$$</li>
+        <li><strong>(2) 強健性能（RP）充要條件雙向證明</strong>：性能要求 $|S| &lt; |M| \iff |M^{-1}S| &lt; 1$。將 $G = G_0 + \Delta$ 代入 $S$：
+          $$M^{-1}S = \frac{M^{-1}}{1 + C(G_0 + \Delta)} = \frac{M^{-1}}{(1+CG_0) + \Delta C} = \frac{M^{-1}S_0}{1 + \Delta C S_0}$$
+          <ul>
+            <li><strong>充分性</strong>：若 $|HCS_0| + |M^{-1}S_0| &lt; 1$（自動蘊含 $|HCS_0| &lt; 1$，故 RS 先行成立），由三角不等式得 $|1+\Delta C S_0| \ge 1 - |\Delta C S_0| \ge 1 - |H C S_0| &gt; 0$，因此：
+              $$\left|\frac{M^{-1}S_0}{1+\Delta C S_0}\right| \le \frac{|M^{-1}S_0|}{1 - |H C S_0|} &lt; 1$$</li>
+            <li><strong>必要性（最壞相位構造）</strong>：在任意固定頻率 $\omega$，欲使分母 $|1+\Delta C S_0|$ 最小，取最大振幅 $|\Delta(j\omega)| = |H(j\omega)|$ 且相位使 $\angle(\Delta C S_0) = \pi$（即 $\Delta C S_0 = -|H C S_0|$ 與 $1$ 完全反相），此時最壞情況必須小於 $1$：
+              $$\max_{|\Delta|\le |H|}\left|\frac{M^{-1}S_0}{1 + \Delta C S_0}\right| = \frac{|M^{-1}S_0|}{1 - |HCS_0|} &lt; 1 \iff |M^{-1}S_0| + |HCS_0| &lt; 1, \quad \forall \omega$$</li>
+          </ul>
+        </li>
       </ol>
       <div class="ans-box"><strong>最終答案：</strong>(1) RS：$|HCS_0| &lt; 1\ \forall\omega$；(2) RP：$|HCS_0| + |M^{-1}S_0| &lt; 1\ \forall\omega$。</div>
+
+      <div class="callout warn">
+        <strong>⚡ 延伸必考：4 種不確定性模型之 $M_\Delta$、RS 與 RP 完整對照表（設 $|\Delta(j\omega)| \le |W_2(j\omega)|$，性能權重 $|W_1 S| &lt; 1$）</strong>
+        <table>
+          <thead><tr><th>不確定性類型</th><th>受控體模型 $G$</th><th>等效 $M_\Delta$</th><th>RS 充要條件</th><th>RP 充要條件（針對 $|W_1 S|&lt;1$）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Additive（加法）</strong></td><td>$G_0 + \Delta$</td><td>$-C S_0$</td><td>$\|W_2 C S_0\|_\infty &lt; 1$</td><td>$|W_1 S_0| + |W_2 C S_0| &lt; 1$</td></tr>
+            <tr><td><strong>Multiplicative（乘法）</strong></td><td>$(1+\Delta)G_0$</td><td>$-T_0$</td><td>$\|W_2 T_0\|_\infty &lt; 1$</td><td>$|W_1 S_0| + |W_2 T_0| &lt; 1$</td></tr>
+            <tr><td><strong>Inverse Multiplicative</strong></td><td>$\dfrac{G_0}{1+\Delta}$</td><td>$-S_0$</td><td>$\|W_2 S_0\|_\infty &lt; 1$</td><td>$|W_1 S_0| + |W_2 S_0| &lt; 1$（註：若性能為 $|W_1 T|&lt;1$ 則為 $|W_1 T_0| + |W_2 S_0| &lt; 1$）</td></tr>
+            <tr><td><strong>Feedback（迴授型）</strong></td><td>$\dfrac{G_0}{1+\Delta G_0}$</td><td>$-G_0 S_0$</td><td>$\|W_2 G_0 S_0\|_\infty &lt; 1$</td><td>$|W_1 S_0|(1+|W_2 G_0|) + |W_2 G_0 S_0| &lt; 1$（由 $S=\frac{S_0(1+\Delta G_0)}{1+\Delta G_0 S_0}$ 推得）</td></tr>
+          </tbody>
+        </table>
+      </div>
     </details>
 
     <details open>
-      <summary>例題 3（2024 Quiz 10 考古詳解）：$G(s)=\frac{1}{s(s-1)}$ 最小控制器階數速解 5 小題</summary>
-      <p><strong>題目（4/Dec/2024 Quiz 10）：</strong>$G(s) = \frac{1}{s(s-1)}$（$n=2$，分母<strong>已含一個 $s$</strong>！），不需解係數，求各小題最小控制器階數 $m$：</p>
+      <summary>例題 3（2024 Quiz 10 考古詳解）：$G(s)=\frac{1}{s(s-1)}$ 最小控制器階數速解 5 小題 + 陷阱對照</summary>
+      <p><strong>題目（4/Dec/2024 Quiz 10）：</strong>$G(s) = \frac{1}{s(s-1)}$（$n=2$，分母<strong>已含一個 $s$</strong>！），不需解係數，求各小題最小控制器階數 $m$。</p>
+      <div class="callout info">
+        <strong>🔍 核心原理：閉迴路誤差完整公式（Why Q4 &amp; Q5 必須由控制器獨力提供內模？）</strong>
+        $$E(s) = R(s) - Y(s) = \underbrace{S(s)R(s)}_{\text{追蹤誤差}} - \underbrace{G(s)S(s)D(s)}_{\text{輸入端干擾}} + \underbrace{T(s)N(s)}_{\text{感測器雜訊}}$$
+        設 $G=\frac{N_G}{D_G},\ C=\frac{N_C}{D_C}$，則 $S=\frac{D_G D_C}{D_{cl}}$、$GS=\frac{N_G D_C}{D_{cl}}$、$T=\frac{N_G N_C}{D_{cl}}$：
+        <ul style="margin:4px 0 0 18px;">
+          <li><strong>追蹤 $R(s)$</strong>：$S(s)$ 分子有 $D_G D_C$，故受控體極點 $D_G$ 與控制器極點 $D_C$ 可<strong>共同提供</strong> $R(s)$ 的不穩定極點因子。</li>
+          <li><strong>拒絕干擾 $D(s)$</strong>：$G(s)S(s)$ 分子的 $D_G$ 已被約掉，僅剩 $N_G D_C$，故 $D(s)$ 的不穩定極點因子（如弦波 $s^2+\omega^2$）<strong>必須完全加在控制器分母 $D_C$</strong>！</li>
+          <li><strong>抑制雜訊 $N(s)$</strong>：$T(s)$ 分子為 $N_G N_C$，須在控制器<strong>分子 $N_C$</strong> 加入衰減／陷波因子 $s^2+\omega^2$（2 階）；為保持控制器為真分式（Proper，$\deg D_C \ge \deg N_C$），分母 $D_C$ 階數也必須至少增加 $2$ 階！</li>
+        </ul>
+      </div>
       <table>
         <thead><tr><th>小題要求</th><th>$C(s)$ 須新增內模因子</th><th>公式與最小階數 $m$</th></tr></thead>
         <tbody>
           <tr><td>(1) 任意配置閉迴路極點</td><td>無</td><td>$m = n - 1 = 2 - 1 = \mathbf{1}$</td></tr>
           <tr><td>(2) 配極點＋追蹤 Step $R$</td><td>無（$G$ 分母已有 $s$！）</td><td>$m = n - 1 = \mathbf{1}$</td></tr>
           <tr><td>(3) 配極點＋追蹤 Ramp $R$（$1/s^2$）</td><td>補 1 個 $s$（加上 $G$ 的 $s$ 共 $s^2$）</td><td>$m = (n - 1) + 1 = \mathbf{2}$</td></tr>
-          <tr><td>(4) 配極點＋追蹤 Step＋拒絕弦波干擾 $d$</td><td>補 $s^2+\omega^2$（2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
-          <tr><td>(5) 配極點＋追蹤 Step＋抑制弦波雜訊 $n$</td><td>補 $s^2+\omega^2$（2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
+          <tr><td>(4) 配極點＋追蹤 Step＋拒絕弦波干擾 $d$</td><td>分母 $D_C$ 補 $s^2+\omega^2$（2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
+          <tr><td>(5) 配極點＋追蹤 Step＋抑制弦波雜訊 $n$</td><td>分子 $N_C$ 補 $s^2+\omega^2$（2 階，Proper 故 $D_C$ 同增 2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
         </tbody>
       </table>
+      <div class="callout danger">
+        <strong>⚠️ 延伸陷阱對照：</strong>若將題目受控體改為 $G(s) = \frac{1}{(s-1)(s-2)}$（$n=2$，分母<strong>不含 $s$</strong>）：
+        <ul style="margin:4px 0 0 18px;">
+          <li>第 (2) 小題追蹤 Step $R$：因 $G$ 無積分器，$C(s)$ 必須補 1 個 $s \implies m = (n-1) + 1 = \mathbf{2}$（不再是 $1$！）。</li>
+          <li>第 (3) 小題追蹤 Ramp $R$：$C(s)$ 必須補 $s^2 \implies m = (n-1) + 2 = \mathbf{3}$。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details open>
+      <summary>例題 4（12/09 黑板進階必考）：$\mathcal{H}_\infty$ 空間判斷 5 小題 ＋ MIMO SVD 矩陣範數完整手算</summary>
+      <p><strong>(A) $\mathcal{H}_\infty$ 空間判斷：</strong>判斷下列系統是否屬於 $\mathcal{H}_\infty$（充要條件：在開右半平面 $\text{Re}(s)&gt;0$ 解析 Analytic，且 $\sup_{\text{Re}(s)&gt;0}|G(s)| &lt; \infty$）。</p>
+      <table>
+        <thead><tr><th>轉移函數 $G(s)$</th><th>是否 $\in\mathcal{H}_\infty$</th><th>詳細判別理由與 $\|G\|_\infty$</th></tr></thead>
+        <tbody>
+          <tr><td>(1) $\dfrac{1}{s+1}$</td><td><span class="badge badge-green">是（$\in\mathcal{H}_\infty$）</span></td><td>極點 $s=-1$ 位於 LHP 且為真分式（Proper），$\|G\|_\infty = \sup_\omega \frac{1}{\sqrt{1+\omega^2}} = 1$。</td></tr>
+          <tr><td>(2) $\dfrac{1}{s-1}$</td><td><span class="badge badge-amber">否（$\notin\mathcal{H}_\infty$）</span></td><td>極點 $s=+1$ 位於開右半平面（RHP），違反解析性條件。</td></tr>
+          <tr><td>(3) $e^{-2s}$</td><td><span class="badge badge-green">是（$\in\mathcal{H}_\infty$）</span></td><td>純時間延遲（無窮維系統）；對 $\text{Re}(s)=\sigma&gt;0$，$|e^{-2(\sigma+j\omega)}|=e^{-2\sigma}\le 1$ 有界且解析，且 $\|e^{-2s}\|_\infty = 1$（註：不屬於有理函數子空間 $\mathcal{RH}_\infty$）。</td></tr>
+          <tr><td>(4) $e^{2s}$</td><td><span class="badge badge-amber">否（$\notin\mathcal{H}_\infty$）</span></td><td>純時間超前（非因果）；當 $\sigma\to +\infty$ 時 $|e^{2\sigma}|\to\infty$，在 RHP 無界。</td></tr>
+          <tr><td>(5) $\dfrac{s+2}{s^2+3s+2}$</td><td><span class="badge badge-green">是（$\in\mathcal{H}_\infty$）</span></td><td>因式分解 $\frac{s+2}{(s+1)(s+2)} = \frac{1}{s+1}$；對消極零點 $s=-2$ 位於 LHP 仍保持內部穩定，極點 $s=-1$ 在 LHP。</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:12px;"><strong>(B) MIMO 矩陣最大奇異值 $\bar{\sigma}(A)$ 完整手算範例：</strong>求矩陣 $A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}$ 的最大奇異值 $\bar{\sigma}(A)$、最小奇異值 $\underline{\sigma}(A)$ 與條件數 $\kappa(A)$。</p>
+      <ol>
+        <li><strong>計算 Hermitian 矩陣 $A^*A$</strong>：
+          $$A^*A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}$$</li>
+        <li><strong>求 $A^*A$ 的特徵值 $\lambda_i$</strong>：
+          $$\det(\lambda I - A^*A) = (\lambda-1)(\lambda-2) - 1 = \lambda^2 - 3\lambda + 1 = 0 \implies \lambda_{1,2} = \frac{3 \pm \sqrt{5}}{2} \quad (\lambda_1 \approx 2.618,\ \lambda_2 \approx 0.382)$$</li>
+        <li><strong>開根號得奇異值 $\sigma_i = \sqrt{\lambda_i}$</strong>（可利用 $\frac{3\pm\sqrt{5}}{2} = \left(\frac{\sqrt{5}\pm 1}{2}\right)^2$ 化簡）：
+          $$\bar{\sigma}(A) = \sigma_1 = \frac{\sqrt{5}+1}{2} \approx 1.618, \qquad \underline{\sigma}(A) = \sigma_2 = \frac{\sqrt{5}-1}{2} \approx 0.618$$</li>
+      </ol>
+      <div class="ans-box"><strong>結論與物理意義：</strong>MIMO 誘導 $2$-範數（最壞方向增益）$\|A\|_2 = \bar{\sigma}(A) = \frac{1+\sqrt{5}}{2} \approx 1.618$；條件數 $\kappa(A) = \frac{\bar{\sigma}(A)}{\underline{\sigma}(A)} = \frac{3+\sqrt{5}}{2} \approx 2.618$。注意：不能只看 $A$ 的特徵值（皆為 $1$）而誤以為增益上限為 $1$！</div>
     </details>
   </section>
 
