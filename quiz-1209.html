@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線性控制系統 12/09 進度小考快速惡補 — Ch6 §6.3 Model Matching ＋ Ch7 §7.2 Norms &amp; SVD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #273449;
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+      --accent-2: #818cf8; --warn: #fbbf24; --danger: #f87171;
+      --ok: #34d399; --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%); border-bottom: 1px solid var(--border); padding: 28px 20px 22px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 1.72rem; color: #fff; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    nav.toc { position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    nav.toc a { color: var(--accent); text-decoration: none; font-size: 0.87rem; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); transition: all 0.15s ease; }
+    nav.toc a:hover { background: var(--accent); color: #0f172a; font-weight: 700; }
+    main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    h2 { margin: 0 0 14px; font-size: 1.3rem; color: var(--accent); border-left: 4px solid var(--accent); padding-left: 10px; }
+    h3 { margin: 16px 0 8px; font-size: 1.07rem; color: #f8fafc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .callout { border-radius: 10px; padding: 13px 16px; margin: 12px 0; border-left: 4px solid; }
+    .callout.warn { background: rgba(251,191,36,0.1); border-color: var(--warn); }
+    .callout.danger { background: rgba(248,113,113,0.1); border-color: var(--danger); }
+    .callout.ok { background: rgba(52,211,153,0.1); border-color: var(--ok); }
+    .callout.info { background: rgba(56,189,248,0.1); border-color: var(--accent); }
+    .callout-title { font-weight: 700; margin-bottom: 4px; display: block; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(15,23,42,0.35); }
+    .math-box { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+    .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+    .badge-blue { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .badge-purple { background: rgba(129,140,248,0.2); color: #c7d2fe; }
+    .badge-amber { background: rgba(251,191,36,0.2); color: #fde68a; }
+    .badge-green { background: rgba(52,211,153,0.2); color: #6ee7b7; }
+    details { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; color: #f8fafc; }
+    ul, ol { padding-left: 22px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    .sop-step { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .sop-num { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0f172a; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .ans-box { background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.4); border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>線性控制系統 — 12/09 進度小考快速惡補指南</h1>
+  <p>對應範圍：Ch6 §6.3（Model Matching / 2-DOF）＋ Ch7 §7.2（$L_2$/$H_\infty$ Norms、Parseval、SVD）＋ 延伸 Ch7 §7.3–7.4 歷屆必考推導（2024 Quiz 10 &amp; 11）</p>
+</header>
+
+<nav class="toc">
+  <a href="#cheat">⚡ 30秒速記表</a>
+  <a href="#sec63">📘 §6.3 Model Matching</a>
+  <a href="#sec72">📊 §7.2 範數、Parseval、H∞ 與 SVD</a>
+  <a href="#exams">📝 課堂例題 &amp; 2024 考古完整詳解</a>
+  <a href="#sop">🧭 考場 SOP &amp; 扣分地雷</a>
+</nav>
+
+<main>
+
+  <section id="cheat">
+    <h2>⚡ 考前 30 秒速記表（Cheat Sheet）</h2>
+
+    <div class="callout danger">
+      <span class="callout-title">🚨 本次小考兩大頭號地雷！</span>
+      <ol>
+        <li><strong>判定 $G(s) \in \mathcal{H}_\infty$ 必須同時滿足「右半平面解析（穩定無 RHP 極點）＋ 有界」</strong>：
+          <ul>
+            <li>$\frac{1}{s+1} \in \mathcal{H}_\infty$（$\|\cdot\|_\infty = 1$）；$e^{-s} \in \mathcal{H}_\infty$（延遲，$|e^{-(\sigma+j\omega)}| = e^{-\sigma} \le 1$）。</li>
+            <li>$\frac{1}{s-1} \notin \mathcal{H}_\infty$（有 RHP 極點 $s=1$）；$e^s \notin \mathcal{H}_\infty$（$\text{Re}(s)\to\infty$ 時無界）。</li>
+          </ul>
+        </li>
+        <li><strong>2-DOF Model Matching 絕不能對消 RHP 零點</strong>：設計 $T(s)$ 時，必須保留 $G(s)$ 的所有右半平面（RHP）零點，且相對階數 $\text{rel.deg}(T) \ge \text{rel.deg}(G)$，閉迴路階數至少 $2n-1$。</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. 信號與系統範數必背表</h3>
+        <div class="math-box">
+          $$\|u\|_p = \left(\int_{-\infty}^{\infty} |u(t)|^p dt\right)^{1/p}, \quad \|u\|_\infty = \sup_t |u(t)|$$
+          $$\text{Parseval: } \int_{-\infty}^\infty u^*(t)y(t)dt = \frac{1}{2\pi}\int_{-\infty}^\infty \hat{u}^*(j\omega)\hat{y}(j\omega)d\omega$$
+          $$\|u\|_2 = \frac{1}{\sqrt{2\pi}}\|\hat{u}\|_2$$
+        </div>
+        <ul>
+          <li><strong>範數四公理</strong>：(1) $\|u\|\ge 0$；(2) $\|u\|=0 \iff u=0$；(3) $\|\alpha u\|=|\alpha|\|u\|$；(4) 三角不等式 $\|u+v\|\le \|u\|+\|v\|$。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. $\mathcal{H}_\infty$ 範數與 MIMO 奇異值（SVD）</h3>
+        <div class="math-box">
+          $$\text{SISO: } \|G\|_\infty = \sup_{\text{Re}(s)>0}|G(s)| = \sup_{\omega \in \mathbb{R}}|G(j\omega)|$$
+          $$\text{MIMO: } \|G\|_\infty = \sup_{\omega \in \mathbb{R}}\bar{\sigma}(G(j\omega)) = \sup_{u \neq 0}\frac{\|y\|_2}{\|u\|_2}$$
+          $$\sigma_i(A) = \sqrt{\lambda_i(A^*A)}, \quad A = U\Sigma V^*$$
+        </div>
+        <ul>
+          <li><strong>Maximum Modulus Theorem</strong>：解析函數在 RHP 的最大值必落在虛軸 $s=j\omega$ 上。</li>
+          <li><strong>誘導 $L_2$ 增益</strong>：在峰值頻率 $\omega_0$ 輸入正弦波 $u(t)=\sin(\omega_0 t)$ 即可達成最大值 $\|G\|_\infty$。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec63">
+    <h2>📘 考點一：Ch6 §6.3 Model Matching（2-DOF 設計）</h2>
+    <div class="callout info">
+      <span class="callout-title">為何要從 1-DOF 升級到 2-DOF？</span>
+      1-DOF 單迴路 $T = \frac{GC}{1+GC} = \frac{BN}{AD+BN}$ 無法自由指定閉迴路零點；2-DOF 結構多了一個前饋多項式 $C(s)$，使閉迴路成為 $T(s) = \frac{C(s)N(s)}{A(s)D(s)+B(s)N(s)} = \frac{E(s)}{F(s)}$，可同時達成極點配置與模型匹配。
+    </div>
+
+    <h3>12/09 黑板實戰例題（三階受控體配五階閉迴路）</h3>
+    <div class="card">
+      <p><span class="badge badge-blue">261209 板書</span> 給定 $G(s) = \frac{1}{s^3 - 10s^2 + 27s - 18}$，設計控制架構使閉迴路轉移函數為 $T(s) = \frac{s+2}{(s+1)^3}$。</p>
+      <ol>
+        <li><strong>決定最小控制器階數</strong>：$\dim(G) = n = 3 \implies$ 最小階控制器 $\dim(C) = m = n - 1 = 2$，因此閉迴路總階數至少為 $n + m = 3 + 2 = 5$ 階！</li>
+        <li><strong>擴充目標 $T(s)$ 至 5 階（補穩定極零點對消）</strong>：原目標分母 $(s+1)^3$ 只有 3 階，上下同乘 2 階穩定多項式（例如 $(s+1)^2$）：
+          <div class="math-box">$$T(s) = \frac{(s+2)(s+1)^2}{(s+1)^5} = \frac{s^3+4s^2+5s+2}{s^5 + 5s^4 + 10s^3 + 10s^2 + 5s + 1}$$</div>
+        </li>
+        <li><strong>列出 Diophantine / Sylvester 方程式求解</strong>：設 $A(s)=a_2s^2+a_1s+a_0$、$B(s)=b_2s^2+b_1s+b_0$，解 $A(s)D(s)+B(s)N(s) = (s+1)^5$ 之 $6\times 6$ 聯立矩陣得 $[a_0, b_0, a_1, b_1, a_2, b_2]$，並令前饋分子配合 $E(s)$ 即可實現。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="sec72">
+    <h2>📊 考點二：Ch7 §7.2 範數、Parseval、$\mathcal{H}_\infty$ 與 SVD</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. 系統增益證明（必背 3 行推導）</h3>
+        <p>由 Parseval 定理與 $\hat{y}(j\omega) = \hat{G}(j\omega)\hat{u}(j\omega)$：</p>
+        <div class="math-box">
+          $$\|y\|_2^2 = \frac{1}{2\pi}\int_{-\infty}^\infty |\hat{G}(j\omega)\hat{u}(j\omega)|^2 d\omega \le \|G\|_\infty^2 \cdot \frac{1}{2\pi}\int_{-\infty}^\infty |\hat{u}(j\omega)|^2 d\omega = \|G\|_\infty^2 \|u\|_2^2$$
+        </div>
+        <p>故 $\frac{\|y\|_2}{\|u\|_2} \le \|G\|_\infty$；再取峰值頻率 $\omega_0$ 之正弦輸入即可逼近等號，證畢！</p>
+      </div>
+
+      <div class="card">
+        <h3>2. MIMO 奇異值與 SVD 核心性質</h3>
+        <ul>
+          <li><strong>為何 $\lambda_i(A^*A) \ge 0$？</strong> 設 $A^*A v_i = \lambda_i v_i$（$v_i\neq 0$），左乘 $v_i^*$ 得：
+            $$\lambda_i = \frac{v_i^* A^* A v_i}{v_i^* v_i} = \frac{\|Av_i\|_2^2}{\|v_i\|_2^2} \ge 0$$</li>
+          <li><strong>奇異值定義</strong>：$\sigma_i = \sqrt{\lambda_i(A^*A)}$，排序 $\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0$，最大奇異值記為 $\bar{\sigma}(A)=\sigma_1$。</li>
+          <li><strong>SVD 分解</strong>：$A = U\Sigma V^*$，其中 $U^*U=I, V^*V=I$（酉矩陣不改變 2-範數長度），幾何上將單位球映射到半軸長為 $\sigma_i$ 的橢球。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="exams">
+    <h2>📝 課堂必考例題 &amp; 2024 歷屆考古完整詳解</h2>
+
+    <details open>
+      <summary>例題 1（12/09 黑板必考）：驗證 Parseval 定理 — $u(t)=e^{-t},\ y(t)=e^{-2t}\ (t\ge 0)$</summary>
+      <p><strong>題目：</strong>設 $u(t)=e^{-t},\ y(t)=e^{-2t}$（$t\ge 0$，且 $t&lt;0$ 為 $0$），分別以時域與頻域計算內積驗證 Parseval 定理。</p>
+      <ol>
+        <li><strong>時域直接積分</strong>：
+          $$\int_0^\infty u(t)y(t)\,dt = \int_0^\infty e^{-3t}\,dt = \left[-\frac{1}{3}e^{-3t}\right]_0^\infty = \frac{1}{3}$$</li>
+        <li><strong>轉至頻域（令 $s = j\omega$）</strong>：
+          $$\hat{u}(j\omega) = \frac{1}{1+j\omega} \implies \hat{u}^*(j\omega) = \frac{1}{1-j\omega}, \qquad \hat{y}(j\omega) = \frac{1}{2+j\omega}$$</li>
+        <li><strong>頻域積分（部分分式拆解）</strong>：
+          $$\int_{-\infty}^\infty \hat{u}^*(j\omega)\hat{y}(j\omega)\,d\omega = \int_{-\infty}^\infty \frac{1}{(1-j\omega)(2+j\omega)}\,d\omega = \frac{1}{3}\int_{-\infty}^\infty \left(\frac{1}{1-j\omega}+\frac{1}{2+j\omega}\right)d\omega$$
+          有理化分母（虛部為奇函數積分 $=0$）：
+          $$= \frac{1}{3}\int_{-\infty}^\infty \left(\frac{1}{1+\omega^2} + \frac{2}{4+\omega^2}\right)d\omega = \frac{1}{3}\left[\tan^{-1}(\omega) + \tan^{-1}\!\left(\frac{\omega}{2}\right)\right]_{-\infty}^{\infty} = \frac{1}{3}(\pi + \pi) = \frac{2\pi}{3}$$</li>
+      </ol>
+      <div class="ans-box"><strong>驗證結論：</strong>$\frac{1}{2\pi}\int_{-\infty}^\infty \hat{u}^*\hat{y}\,d\omega = \frac{1}{2\pi}\cdot\frac{2\pi}{3} = \frac{1}{3} = \int_0^\infty u(t)y(t)\,dt$，完全吻合！</div>
+    </details>
+
+    <details open>
+      <summary>例題 2（2024 Quiz 11 考古詳解）：加法不確定性 $G=G_0+\Delta$ 之 RS 與 RP 充要條件推導</summary>
+      <p><strong>題目（11/Dec/2024 Quiz 11）：</strong>考慮標準負迴授系統，受控體 $G = G_0 + \Delta$，其中 $|\Delta(j\omega)| \le |H(j\omega)|\ \forall\omega$。</p>
+      <p>(1) 推導強健穩定（Robust Stability）充要條件。<br>(2) 若性能要求為 $|S(j\omega)| &lt; |M(j\omega)|\ \forall\omega$（$S=\frac{1}{1+GC}$），推導強健性能（Robust Performance）充要條件。</p>
+      <ol>
+        <li><strong>(1) 拉出不確定性方塊 $\Delta$ 形成 $M$-$\Delta$ 迴路</strong>：設 $w = \Delta z$（$z$ 為進入 $G_0$ 與 $\Delta$ 的訊號），令外輸入 $R=0$：
+          $$z = -C y = -C(w + G_0 z) \implies (1+CG_0)z = -Cw \implies \frac{z}{w} = -C(1+CG_0)^{-1} = -CS_0$$
+          由 <strong>Small Gain Theorem</strong>，對所有 $|\Delta(j\omega)|\le |H(j\omega)|$ 皆穩定 $\iff |-CS_0| \cdot |H| &lt; 1$：
+          <div class="math-box">$$\text{Robust Stability (RS): } |H(j\omega)C(j\omega)S_0(j\omega)| &lt; 1, \quad \forall \omega \iff \|H C S_0\|_\infty &lt; 1$$</div>
+        </li>
+        <li><strong>(2) 強健性能（RP）充要條件證明</strong>：性能要求 $|S| &lt; |M| \iff |M^{-1}S| &lt; 1$。將 $G = G_0 + \Delta$ 代入 $S$：
+          $$M^{-1}S = \frac{M^{-1}}{1 + C(G_0 + \Delta)} = \frac{M^{-1}S_0}{1 + \Delta C S_0}$$
+          欲使上式對所有 $|\Delta| \le |H|$ 皆滿足 $\left|\frac{M^{-1}S_0}{1 + \Delta C S_0}\right| &lt; 1$，取最壞情況（分母最小 $= 1 - |HCS_0|$，需先滿足 RS 即 $|HCS_0|&lt;1$）：
+          $$\frac{|M^{-1}S_0|}{1 - |HCS_0|} &lt; 1 \iff |M^{-1}S_0| + |HCS_0| &lt; 1, \quad \forall \omega$$</li>
+      </ol>
+      <div class="ans-box"><strong>最終答案：</strong>(1) RS：$|HCS_0| &lt; 1\ \forall\omega$；(2) RP：$|HCS_0| + |M^{-1}S_0| &lt; 1\ \forall\omega$。</div>
+    </details>
+
+    <details open>
+      <summary>例題 3（2024 Quiz 10 考古詳解）：$G(s)=\frac{1}{s(s-1)}$ 最小控制器階數速解 5 小題</summary>
+      <p><strong>題目（4/Dec/2024 Quiz 10）：</strong>$G(s) = \frac{1}{s(s-1)}$（$n=2$，分母<strong>已含一個 $s$</strong>！），不需解係數，求各小題最小控制器階數 $m$：</p>
+      <table>
+        <thead><tr><th>小題要求</th><th>$C(s)$ 須新增內模因子</th><th>公式與最小階數 $m$</th></tr></thead>
+        <tbody>
+          <tr><td>(1) 任意配置閉迴路極點</td><td>無</td><td>$m = n - 1 = 2 - 1 = \mathbf{1}$</td></tr>
+          <tr><td>(2) 配極點＋追蹤 Step $R$</td><td>無（$G$ 分母已有 $s$！）</td><td>$m = n - 1 = \mathbf{1}$</td></tr>
+          <tr><td>(3) 配極點＋追蹤 Ramp $R$（$1/s^2$）</td><td>補 1 個 $s$（加上 $G$ 的 $s$ 共 $s^2$）</td><td>$m = (n - 1) + 1 = \mathbf{2}$</td></tr>
+          <tr><td>(4) 配極點＋追蹤 Step＋拒絕弦波干擾 $d$</td><td>補 $s^2+\omega^2$（2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
+          <tr><td>(5) 配極點＋追蹤 Step＋抑制弦波雜訊 $n$</td><td>補 $s^2+\omega^2$（2 階）</td><td>$m = (n - 1) + 2 = \mathbf{3}$</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section id="sop">
+    <h2>🧭 考場 4 步 SOP &amp; 扣分地雷</h2>
+    <div class="sop-step"><div class="sop-num">1</div><div><strong>算 $L_2$ 內積／Parseval 別漏掉 $\frac{1}{2\pi}$ 與共軛 $*$</strong>：頻域積分前面一定要乘 $\frac{1}{2\pi}$，且第一個函數要取複數共軛 $\hat{u}^*(j\omega)$（把 $j\omega$ 換成 $-j\omega$）。</div></div>
+    <div class="sop-step"><div class="sop-num">2</div><div><strong>求 $\|G\|_\infty$ 先檢查穩定性</strong>：若有 RHP 極點或在 RHP 無界（如 $e^s$），直接寫 $G \notin \mathcal{H}_\infty$；若穩定則在 $s=j\omega$ 上求 $|G(j\omega)|$ 最大值（一階系統 $\frac{1}{s+\sigma}$ 最大值就在 $\omega=0$，為 $\frac{1}{\sigma}$）。</div></div>
+    <div class="sop-step"><div class="sop-num">3</div><div><strong>MIMO 奇異值必先算 $A^*A$</strong>：不要直接算 $A$ 的特徵值！奇異值是 $\sigma_i = \sqrt{\lambda_i(A^*A)}$，且 $\|G\|_\infty = \sup_\omega \bar{\sigma}(G(j\omega))$。</div></div>
+    <div class="sop-step"><div class="sop-num">4</div><div><strong>推導 RS / RP 必畫 $M$-$\Delta$ 迴路</strong>：設 $w=\Delta z$、令外部參考 $R=0$，算出從 $w$ 到 $z$ 的閉迴路傳遞函數 $M$，套用小增益定理 $\|M\Delta\|_\infty &lt; 1$，再代入最壞情況三角不等式 $|1+\Delta CS_0| \ge 1 - |HCS_0|$ 即得 RP 充要條件！</div></div>
+  </section>
+
+</main>
+</body>
+</html>
