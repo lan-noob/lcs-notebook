@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線性控制系統 期末考大補包與全真模擬考（96–105 考古精華＋教授考點直擊）</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --accent: #1d4ed8; --accent-soft: #eff6ff; --border: #cbd5e1;
+      --warn: #b45309; --warn-bg: #fffbeb; --danger: #b91c1c; --danger-bg: #fef2f2;
+      --ok: #047857; --ok-bg: #ecfdf5; --purple: #6d28d9; --purple-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.65;
+    }
+    .layout { display: flex; max-width: 1380px; margin: 0 auto; gap: 20px; padding: 18px; }
+    nav.sidebar {
+      width: 268px; flex-shrink: 0; position: sticky; top: 16px; align-self: flex-start;
+      max-height: calc(100vh - 32px); overflow-y: auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      box-shadow: 0 2px 10px rgba(15,23,42,.04);
+    }
+    nav.sidebar h3 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    nav.sidebar a {
+      display: block; padding: 6px 9px; border-radius: 7px; text-decoration: none;
+      color: var(--ink); font-size: 0.85rem; margin-bottom: 3px; transition: .15s;
+    }
+    nav.sidebar a:hover { background: var(--accent-soft); color: var(--accent); }
+    .prog-box {
+      margin-top: 12px; padding: 10px; border-radius: 9px; background: #f8fafc;
+      border: 1px solid var(--border); font-size: 0.8rem;
+    }
+    .prog-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#2563eb,#10b981); transition: width .25s; }
+    main { flex: 1; min-width: 0; }
+    header.hero {
+      background: linear-gradient(135deg,#0f172a 0%,#1e3a8a 52%,#312e81 100%);
+      color: #fff; padding: 24px 26px; border-radius: 16px; margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(30,58,138,.18);
+    }
+    header.hero h1 { margin: 0 0 6px; font-size: 1.52rem; }
+    header.hero p { margin: 0; color: #dbeafe; font-size: 0.94rem; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hero-pill {
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,.03);
+    }
+    h2 {
+      margin: 0 0 14px; font-size: 1.2rem; color: #1e3a8a;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    h3 { margin: 14px 0 8px; font-size: 1.03rem; color: #0f172a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: #f8fafc; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-right: 5px; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .callout { padding: 11px 14px; border-radius: 9px; margin: 10px 0; border-left: 4px solid; }
+    .callout.info { background: var(--accent-soft); border-color: var(--accent); }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn); }
+    .callout.danger { background: var(--danger-bg); border-color: var(--danger); }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .math-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px;
+      padding: 10px 14px; margin: 8px 0; overflow-x: auto;
+    }
+    .ans-box {
+      background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 9px;
+      padding: 10px 14px; margin: 8px 0; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.89rem; }
+    th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+    th { background: #eef2ff; color: #1e3a8a; font-weight: 700; }
+    details {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      margin: 10px 0; background: #fff;
+    }
+    summary { cursor: pointer; font-weight: 700; color: #0f172a; outline: none; }
+    details[open] > summary { margin-bottom: 8px; color: var(--accent); }
+    .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .timer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 11px; margin-bottom: 14px;
+    }
+    .timer-clock { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 1.35rem; font-weight: 800; color: #38bdf8; }
+    .btn {
+      border: 1px solid rgba(255,255,255,.25); background: #1e293b; color: #fff;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-light { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .btn-light:hover { background: #dbeafe; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
+    @media (max-width: 920px) {
+      .layout { flex-direction: column; padding: 10px; }
+      nav.sidebar { width: 100%; position: static; max-height: none; }
+    }
+    @media print {
+      nav.sidebar, .timer-bar button { display: none !important; }
+      body { background: #fff; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h3>🎯 期末考大補包大綱</h3>
+    <a href="#radar">1. 考情雷達與命題大數據</a>
+    <a href="#pillar-sv">2. 核心一：Singular Value 奇異值</a>
+    <a href="#pillar-sf-vs-tf">3. 核心二：State Feedback vs TF</a>
+    <a href="#pillar-tf">4. 核心三：IMP 與 2-DOF 進階</a>
+    <a href="#pillar-robust">5. 核心四：Robust Control RS/RP</a>
+    <a href="#past-index">6. 96–105 歷屆期末考速查表</a>
+    <a href="#mock-exam">7. 2026 全真模擬考（100 分）</a>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-light" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+    </div>
+    <div class="prog-box">
+      <div><strong>複習進度：</strong><span id="prog-text">0 / 6</span> 完成</div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>線性控制系統 — 期末考終極大補包 ＆ 全真模擬考</h1>
+      <p>以教授明示必考兩大題（<strong>Singular Value</strong> ＋ <strong>State Feedback vs. Transfer Function Controller Design</strong>）為核心，全面整合 96–105 學年度 9 屆期末考古題與 261216 最新板書推導。</p>
+      <div class="hero-pills">
+        <span class="hero-pill">🎯 必考題 1：Singular Value / SVD / MIMO</span>
+        <span class="hero-pill">🎯 必考題 2：State Feedback vs TF Design</span>
+        <span class="hero-pill">📚 涵蓋 96-1 ～ 105-1 完整 9 屆考題</span>
+        <span class="hero-pill">⏱️ 附 100 分鐘全真模擬考＋逐題詳解</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: EXAM RADAR -->
+    <section id="radar">
+      <h2>
+        <span>1. 考情雷達與命題大數據（96–105 學年度 9 屆期末考＋教授明示）</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s1" /> 已讀完本區</label>
+      </h2>
+      <div class="grid-4">
+        <div class="card">
+          <span class="badge badge-red">教授明示必考</span>
+          <h3>題型 A：Singular Value</h3>
+          <p><strong>2026 考前重點：</strong>12/09 與 12/16 黑板剛教完並立即小考！歷年曾考 <code>101-1 Q4</code>（SVD $\sigma_i=\sqrt{\lambda_i(A^*A)}\ge 0$ 證明）、<code>261216 小考</code>（$G(j\omega)$ 奇異值計算）與奇異值三角不等式。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-red">教授明示必考</span>
+          <h3>題型 B：SF vs. TF Design</h3>
+          <p><strong>2026 考前重點：</strong>比較 <strong>State Feedback（$u=-Kx$＋Observer）</strong>與 <strong>Transfer Function（Diophantine / 1-DOF / 2-DOF）</strong> 在極點配置、控制器階數、零點與抗擾動的本質差異＋同題實作。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">9/9 屆 100% 必考</span>
+          <h3>題型 C：IMP ＋ 2-DOF</h3>
+          <p>佔分 <strong>30%–40%</strong>！必考 Diophantine 最小階數設計、內模原理（Step 補 $s$、弦波 $d=\sin(\omega t)$ 補 $s^2+\omega^2$），以及 2-DOF Model Matching 與 <strong>RHP 零點不可移動</strong>限制。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-purple">9/9 屆 100% 必考</span>
+          <h3>題型 D：Small-Gain &amp; RP</h3>
+          <p>佔分 <strong>30%–40%</strong>！必考 Small-Gain Theorem 敘述／證明、參數化不確定性建模（如 $c\in[c_{\min},c_{\max}]$ 轉 Multiplicative / Feedback）與 <strong>RP 充要條件 $|W_1 S_0|+|W_2 T_0|&lt;1$</strong>。</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <strong>📌 考場配分與時間分配黃金策略（滿分 100 分 / 100 分鐘）：</strong>
+        約每 1 分鐘寫 1 分。建議先搶下 <strong>Singular Value 計算/證明（15–20 分）</strong> 與 <strong>State Feedback / Observer / Diophantine（30 分）</strong>，最後再寫耗時但有固定模板的 <strong>IMP 5 階聯立方程式</strong> 與 <strong>RP 雙向證明</strong>。
+      </div>
+    </section>
+
+    <!-- SECTION 2: PILLAR 1 - SINGULAR VALUE -->
+    <section id="pillar-sv">
+      <h2>
+        <span>2. 核心一：Singular Value 奇異值與 $\mathcal{H}_\infty$ 範數全攻略（教授明示必考 1 題）</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s2" /> 已讀完本區</label>
+      </h2>
+
+      <div class="math-box">
+        <strong>🔑 考場必背公式卡（Singular Values &amp; SVD &amp; MIMO $\mathcal{H}_\infty$）：</strong>
+        <ul style="margin:6px 0 0 18px;">
+          <li><strong>奇異值定義：</strong>對任意複數矩陣 $A\in\mathbb{C}^{m\times n}$，$\sigma_i(A) = \sqrt{\lambda_i(A^* A)} \ge 0$，其中 $A^* = \bar{A}^T$ 為共軛轉置（Hermitian Transpose）。排序為 $\bar{\sigma}(A)=\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_{\min(m,n)}=\underline{\sigma}(A)$。</li>
+          <li><strong>SVD 分解：</strong>$A = U\Sigma V^*$，其中 $U\in\mathbb{C}^{m\times m},\ V\in\mathbb{C}^{n\times n}$ 為酉矩陣（Unitary，$U^*U=I,\ V^*V=I$），$\Sigma$ 對角線為奇異值。</li>
+          <li><strong>幾何與增益意義：</strong>$\bar{\sigma}(A) = \sup_{\|x\|_2=1}\|Ax\|_2 = \|A\|_2$（最大增益）；$\underline{\sigma}(A) = \inf_{\|x\|_2=1}\|Ax\|_2$（最小增益）；條件數 $\kappa(A) = \frac{\bar{\sigma}(A)}{\underline{\sigma}(A)}$。</li>
+          <li><strong>五大必考性質（261216 黑板）：</strong>
+            (1) $\bar{\sigma}(\alpha A) = |\alpha|\bar{\sigma}(A)$；
+            (2) $\bar{\sigma}(A)-\bar{\sigma}(B) \le \bar{\sigma}(A+B) \le \bar{\sigma}(A)+\bar{\sigma}(B)$；
+            (3) $\bar{\sigma}(A^{-1}) = \frac{1}{\underline{\sigma}(A)}$；
+            (4) $\underline{\sigma}(A)-\bar{\sigma}(B) \le \underline{\sigma}(A+B) \le \underline{\sigma}(A)+\bar{\sigma}(B)$；
+            (5) $\bar{\sigma}(AB) \le \bar{\sigma}(A)\bar{\sigma}(B)$。</li>
+          <li><strong>MIMO $\mathcal{H}_\infty$ 範數與靈敏度上界：</strong>$\|G\|_\infty = \sup_\omega \bar{\sigma}(G(j\omega))$；若 $\bar{\sigma}(GK)&lt;1$，則 $\bar{\sigma}((I-GK)^{-1}) = \frac{1}{\underline{\sigma}(I-GK)} \le \frac{1}{1-\bar{\sigma}(GK)}$。</li>
+        </ul>
+      </div>
+
+      <details open>
+        <summary>例題 SV-1（101-1 Q4 考古原題）：證明對任意 $A\in\mathbb{C}^{m\times n}$，所有奇異值滿足 $\sigma_i = \sqrt{\lambda_i(A^* A)} \ge 0$</summary>
+        <p><strong>題目：</strong>For any matrix $A \in \mathbb{C}^{m\times n}$, there exists an SVD $A = U\Sigma V^*$ (or $U\Sigma V$), where $\Sigma = \mathrm{diag}(\sigma_1,\dots,\sigma_r,0,\dots)$. Prove that $\sigma_i = \sqrt{\lambda_i(A^* A)} \ge 0$.</p>
+        <ol>
+          <li><strong>構造 $A^* A$：</strong>因 $U, V$ 為酉矩陣（$U^* U = I_m,\ V^* V = I_n$），將 $A = U\Sigma V^*$ 代入：
+            $$A^* A = (V \Sigma^T U^*)(U \Sigma V^*) = V (\Sigma^T \Sigma) V^*$$</li>
+          <li><strong>相似轉換不改變特徵值：</strong>因為 $V^* = V^{-1}$，上式代表 $A^* A$ 與對角矩陣 $\Sigma^T \Sigma = \mathrm{diag}(\sigma_1^2,\dots,\sigma_r^2,0,\dots)$ 相似（Similar），故兩者特徵值完全相同：
+            $$\lambda_i(A^* A) = \sigma_i^2$$</li>
+          <li><strong>非負性證明（Rayleigh 商）：</strong>設 $v_i \neq 0$ 為 $A^* A$ 對應 $\lambda_i$ 之特徵向量，即 $A^* A v_i = \lambda_i v_i$，兩邊左乘 $v_i^*$：
+            $$v_i^* A^* A v_i = \lambda_i v_i^* v_i \implies \|A v_i\|_2^2 = \lambda_i \|v_i\|_2^2 \implies \lambda_i = \frac{\|A v_i\|_2^2}{\|v_i\|_2^2} \ge 0$$</li>
+          <li><strong>結論：</strong>取非負平方根（依 SVD 慣例 $\sigma_i \ge 0$），即得 $\sigma_i = \sqrt{\lambda_i(A^* A)} \ge 0$。$\blacksquare$</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>例題 SV-2（261216 小考原題）：對角矩陣 $G(s)=\mathrm{diag}\!\left(\frac{1}{s+1},\frac{1}{s+2}\right)$ 於 $\omega=0,10$ 求奇異值</summary>
+        <p><strong>詳解：</strong>先化簡 $G(j\omega) = \begin{bmatrix} \frac{1-j\omega}{1+\omega^2} &amp; 0 \\ 0 &amp; \frac{2-j\omega}{4+\omega^2} \end{bmatrix}$。</p>
+        <ul>
+          <li><strong>$\omega = 0$：</strong>$A = G(0) = \mathrm{diag}(1, \frac{1}{2}) \implies A^*A = \mathrm{diag}(1, \frac{1}{4}) \implies \sigma(A) = 1,\ 0.5$。</li>
+          <li><strong>$\omega = 10$：</strong>$A = G(j10) = \mathrm{diag}(\frac{1-j10}{101}, \frac{2-j10}{104}) \implies A^*A = \mathrm{diag}(\frac{1}{101}, \frac{1}{104}) \implies \sigma(A) = \frac{1}{\sqrt{101}}\approx 0.0995,\ \frac{1}{\sqrt{104}}\approx 0.0981$。</li>
+        </ul>
+        <div class="ans-box"><strong>⚡ 對角矩陣速算口訣：</strong>對角矩陣的奇異值即為各對角線複數元素的絕對值 $\sigma_i(G(j\omega)) = |g_{ii}(j\omega)|$！</div>
+      </details>
+
+      <details>
+        <summary>例題 SV-3（必考非對角陷阱）：求 $A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}$ 之奇異值與條件數 $\kappa(A)$，為何不能看特徵值？</summary>
+        <ol>
+          <li>計算 $A^* A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}$。</li>
+          <li>求特徵多項式：$\det(\lambda I - A^*A) = (\lambda-1)(\lambda-2)-1 = \lambda^2 - 3\lambda + 1 = 0 \implies \lambda_{1,2} = \frac{3\pm\sqrt{5}}{2}$。</li>
+          <li>利用 $\frac{3\pm\sqrt{5}}{2} = \left(\frac{\sqrt{5}\pm 1}{2}\right)^2$，開根號得：
+            $$\bar{\sigma}(A) = \frac{\sqrt{5}+1}{2} \approx 1.618, \qquad \underline{\sigma}(A) = \frac{\sqrt{5}-1}{2} \approx 0.618, \qquad \kappa(A) = \frac{3+\sqrt{5}}{2} \approx 2.618$$</li>
+        </ol>
+        <div class="callout danger"><strong>⚠️ 致命陷阱：</strong>$A$ 的兩個特徵值都是 $\lambda(A)=1$，但最大增益 $\bar{\sigma}(A) \approx 1.618 &gt; 1$！在 MIMO 系統中，特徵值只決定穩定性與內部模態，<strong>輸入輸出方向耦合的最大放大倍率必須看 $\bar{\sigma}$</strong>。</div>
+      </details>
+
+      <details>
+        <summary>例題 SV-4（261216 黑板定理＋97-1 [3]）：奇異值三角不等式證明與 $\mathcal{H}_\infty$ 範數計算</summary>
+        <p><strong>(A) 證明 $\bar{\sigma}(A)-\bar{\sigma}(B) \le \bar{\sigma}(A+B) \le \bar{\sigma}(A)+\bar{\sigma}(B)$：</strong></p>
+        <ul>
+          <li><strong>右半邊（上界）：</strong>對任意單位向量 $\|x\|_2=1$，$\|(A+B)x\|_2 = \|Ax+Bx\|_2 \le \|Ax\|_2+\|Bx\|_2 \le \bar{\sigma}(A)+\bar{\sigma}(B)$，對所有 $\|x\|_2=1$ 取 $\sup$ 即得 $\bar{\sigma}(A+B) \le \bar{\sigma}(A)+\bar{\sigma}(B)$。</li>
+          <li><strong>左半邊（下界）：</strong>令 $\alpha = A+B,\ \beta = -B$，套用上界與 $\bar{\sigma}(-B)=\bar{\sigma}(B)$：
+            $$\bar{\sigma}(A) = \bar{\sigma}(\alpha+\beta) \le \bar{\sigma}(A+B) + \bar{\sigma}(-B) = \bar{\sigma}(A+B) + \bar{\sigma}(B) \implies \bar{\sigma}(A)-\bar{\sigma}(B) \le \bar{\sigma}(A+B)$$</li>
+        </ul>
+        <p><strong>(B) 97-1 [3] 計算 $G_1=e^{-s},\ G_2=e^s,\ G_3=\frac{1}{s^2+s+1}$ 是否在 $\mathcal{H}_\infty$ 及範數：</strong></p>
+        <ul>
+          <li>$G_1(s)=e^{-s} \in \mathcal{H}_\infty$（RHP 解析且 $|e^{-(\sigma+j\omega)}|=e^{-\sigma}\le 1$），$\|G_1\|_\infty = 1$。</li>
+          <li>$G_2(s)=e^s \notin \mathcal{H}_\infty$（當 $\sigma\to+\infty$ 時無界）。</li>
+          <li>$G_3(s)=\frac{1}{s^2+s+1} \in \mathcal{H}_\infty$（極點 $-\frac{1}{2}\pm j\frac{\sqrt{3}}{2}\in\text{LHP}$）。計算 $|G_3(j\omega)|^2 = \frac{1}{(1-\omega^2)^2+\omega^2} = \frac{1}{\omega^4-\omega^2+1} = \frac{1}{(\omega^2-\frac{1}{2})^2 + \frac{3}{4}}$，當 $\omega^2=\frac{1}{2}$ 時分母最小為 $\frac{3}{4}$，故 $\|G_3\|_\infty = \frac{2}{\sqrt{3}}$！（註：97-1 手寫解答筆誤寫成 $\frac{1}{\sqrt{3}}$，務必記住正確值為 $\frac{2}{\sqrt{3}}$！）</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- SECTION 3: PILLAR 2 - STATE FEEDBACK VS TF DESIGN -->
+    <section id="pillar-sf-vs-tf">
+      <h2>
+        <span>3. 核心二：State Feedback vs. Transfer Function Controller Design 終極對決（教授明示必考 1 題）</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s3" /> 已讀完本區</label>
+      </h2>
+
+      <table>
+        <thead>
+          <tr><th>比較維度</th><th>State Feedback（狀態回授 $u=-Kx$＋Observer）</th><th>Transfer Function Design（1-DOF / 2-DOF Diophantine）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>數學模型與工作域</strong></td><td>時域狀態空間 $(A,B,C,D)$；依賴內部狀態向量 $x(t)$</td><td>頻域／$s$ 域轉移函數 $G(s)=N_G(s)/D_G(s)$；僅看輸入輸出外部行為</td></tr>
+          <tr><td><strong>極點配置充要條件</strong></td><td>系統必須<strong>完全可控制 (Controllable)</strong>；有估測器時須兼顧<strong>可觀測 (Observable)</strong></td><td>$N_G(s)$ 與 $D_G(s)$ <strong>互質 (Coprime)</strong>，即無 RHP 極零點對消</td></tr>
+          <tr><td><strong>控制器階數 (Order)</strong></td><td>純狀態回授為<strong>靜態增益 $K$（0 階）</strong>；若加全階估測器（Observer）則為 <strong>$n$ 階</strong>（降階為 $n-p$ 階）</td><td>1-DOF 最小階控制器階數為 <strong>$m = n-1$</strong>（可達成任意配置 $2n-1$ 個閉迴路極點）</td></tr>
+          <tr><td><strong>對閉迴路零點的影響</strong></td><td>純狀態回授 $u=-Kx+r$ <strong>不新增閉迴路零點</strong>（極點移動、零點不變）</td><td>1-DOF 控制器 $C(s)=N_C/D_C$ 的分子 $N_C(s)$ <strong>會引入額外閉迴路零點</strong>，影響超越量；須改用 <strong>2-DOF</strong> 才能消去</td></tr>
+          <tr><td><strong>狀態不可量測時</strong></td><td>必須設計狀態估測器 $\dot{\hat{x}}=(A-LC)\hat{x}+Bu+Ly$，依<strong>分離原理 (Separation Principle)</strong> 分別設計 $K$ 與 $L$</td><td>天然只使用輸出 $y(t)$ 與參考 $r(t)$，不需估測內部狀態</td></tr>
+          <tr><td><strong>追蹤與抗干擾 (IMP)</strong></td><td>須在狀態中<strong>額外擴增積分器狀態 $\dot{x}_I = r - y$</strong>（或前饋增益 $N_{bar}$），無法直接消去非零頻率干擾而不改結構</td><td>利用<strong>內模原理 (IMP)</strong> 直接在 $D_C(s)$ 補上 $s$（Step）或 $s^2+\omega^2$（弦波干擾/雜訊），系統化一次求解</td></tr>
+          <tr><td><strong>MIMO 多變數系統</strong></td><td>極為自然（$u=-Kx$、LQR、Kalman Filter 直接適用矩陣運算）</td><td>多項式矩陣 Diophantine 極為繁瑣，較適合 SISO</td></tr>
+          <tr><td><strong>控制器本身穩定性</strong></td><td>由分離原理組成的動態補償器 $C_{obs}(s)=K(sI-A+BK+LC)^{-1}L$ 不一定本身穩定（可能出現不穩定控制器）</td><td>1-DOF Diophantine 只保證閉迴路穩定，控制器 $C(s)$ 本身也可能有 RHP 極點（如 97-1 Q2）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout ok">
+        <strong>✍️ 簡答題滿分口訣（考場直接照寫）：</strong><br>
+        State Feedback 透過線性矩陣 $u=-Kx$ 在時域配置全部 $n$ 個極點，<strong>不產生額外零點</strong>且天然適合 MIMO，但需全狀態量測（或搭配 $n$ 階 Observer）；Transfer Function Design（1-DOF Diophantine）只需輸出回授即可用最小階 $m=n-1$ 控制器配置極點，並透過 <strong>IMP（補 $s$ 或 $s^2+\omega^2$）</strong>與 <strong>2-DOF</strong> 兼顧追蹤、抗擾與模型匹配，代價是 1-DOF 會引入控制器零點 $N_C(s)$ 且總極點數較多（$2n-1$ 個）。
+      </div>
+
+      <details open>
+        <summary>🔥 同題雙解實戰：對不穩定系統 $G(s)=\frac{1}{(s-1)(s-2)}=\frac{1}{s^2-3s+2}$，將閉迴路極點配置於 $s=-2,-2$</summary>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-blue">解法 A：State Feedback ＋ Observer</span>
+            <ol style="padding-left:18px;margin:8px 0 0;">
+              <li><strong>寫出 CCF 狀態空間：</strong>
+                $$A=\begin{bmatrix}0 &amp; 1\\ -2 &amp; 3\end{bmatrix},\ B=\begin{bmatrix}0\\ 1\end{bmatrix},\ C=\begin{bmatrix}1 &amp; 0\end{bmatrix}$$</li>
+              <li><strong>State Feedback $u=-Kx$（極點 $-2,-2 \implies s^2+4s+4$）：</strong>
+                $$\det(sI-(A-BK)) = s^2+(k_2-3)s+(2+k_1) = s^2+4s+4$$
+                得 $k_1=2,\ k_2=7 \implies \mathbf{K=[2\ \ 7]}$。此時 $T_{r\to y}(s) = \frac{1}{s^2+4s+4}$（<strong>無額外零點</strong>！）。</li>
+              <li><strong>若 $x$ 不可量測，加設 Observer（極點配在 $-5,-5 \implies s^2+10s+25$）：</strong>
+                $$\det(sI-(A-LC)) = s^2+(l_1-3)s+(2+l_2-3l_1) = s^2+10s+25$$
+                得 $l_1=13,\ l_2=62 \implies \mathbf{L=[13\ \ 62]^T}$。</li>
+              <li><strong>等效補償器：</strong>
+                $$C_{obs}(s)=K(sI-A+BK+LC)^{-1}L = \frac{4(115s-34)}{s^2+17s+118}$$
+                （2 階補償器，總閉迴路共 $2+2=4$ 個極點：$-2,-2,-5,-5$）。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <span class="badge badge-purple">解法 B：1-DOF &amp; 2-DOF Transfer Function</span>
+            <ol style="padding-left:18px;margin:8px 0 0;">
+              <li><strong>1-DOF 最小階控制器（$n=2 \implies m=n-1=1$）：</strong>
+                設 $C(s)=\frac{b_1 s+b_0}{s+a_0}$，目標特徵多項式 $(s+2)^3 = s^3+6s^2+12s+8$（3 個極點皆在 $-2$）：
+                $$(s^2-3s+2)(s+a_0) + (b_1 s+b_0) = s^3+6s^2+12s+8$$
+                比較係數：$a_0-3=6 \implies a_0=9$；$2-27+b_1=12 \implies b_1=37$；$18+b_0=8 \implies b_0=-10$。
+                $$\implies \mathbf{C(s) = \frac{37s-10}{s+9}}$$
+                （只需 <strong>1 階</strong>控制器，但 $T_{r\to y}(s)=\frac{37s-10}{(s+2)^3}$ 多了一個 <strong>RHP 零點 $s=10/37$</strong>，會造成 Undershoot！）</li>
+              <li><strong>解法 C：改用 2-DOF 消去額外零點：</strong>
+                取 $C_2(s)=\frac{37s-10}{s+9}$ 放在回授路徑負責配置極點，前饋 $C_1(s)=\frac{4}{s+9}$ 放在前向（或 $T_{r\to y}=\frac{4}{(s+2)^2}$ 搭配額外極點 $-2$），即可讓閉迴路轉移函數變成純淨的 $\frac{4}{(s+2)^2}$（且直流增益 $=1$）！</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: PILLAR 3 - IMP & 2-DOF -->
+    <section id="pillar-tf">
+      <h2>
+        <span>4. 核心三：Transfer Function 進階必考（IMP 內模原理＋2-DOF＋RHP 零點限制）</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s4" /> 已讀完本區</label>
+      </h2>
+
+      <div class="callout warn">
+        <strong>⚡ 控制器最小階數速算公式（必考選擇/填空/驗算）：</strong>設受控體 $G(s)=N_G/D_G$ 為 $n$ 階（$N_G, D_G$ 互質）：
+        <ul style="margin:5px 0 0 18px;">
+          <li><strong>純極點配置：</strong>$m_{\min} = n - 1$，閉迴路極點數 $= 2n - 1$。</li>
+          <li><strong>追蹤 $R(s)$（$S(s)R(s)$ 穩定）：</strong>$D_G D_C$ 須包含 $R(s)$ 的不穩定極點因子（<strong>受控體 $G$ 與控制器 $C$ 可共同提供</strong>，例如 $G$ 分母已有 $s$ 時，追蹤 Step 不需再補 $s$！）。</li>
+          <li><strong>拒絕輸入干擾 $D(s)$（$G(s)S(s)D(s)$ 穩定）：</strong>$G S = \frac{N_G D_C}{D_{cl}}$，因 $D_G$ 被約掉，<strong>必須由控制器分母 $D_C$ 獨力提供</strong>干擾極點因子（Step 補 $s$、Ramp 補 $s^2$、$\sin(\omega t)$ 補 $s^2+\omega^2$）。</li>
+          <li><strong>抑制感測器雜訊 $N(s)$（$T(s)N(s)$ 穩定）：</strong>$T = \frac{N_G N_C}{D_{cl}}$，須在控制器<strong>分子 $N_C$</strong> 補上干擾因子（如 $s^2+\omega^2$）；為維持 Proper，分母 $D_C$ 也須同步增加同階數（$+2$ 階）。</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>例題 TF-1（101-1 Q2(3) 考古）：2-DOF 設計 $T_{R\to Y}(s)=\frac{s-1}{(s+2)(s+3)(s+4)}$ 與為何不可把零點 $s=1$ 改成 $s=-1$？</summary>
+        <p><strong>題目：</strong>$G(s)=\frac{s-1}{(s+1)(s-2)}$，設計 2-DOF 控制器使 $T_{R\to Y}(s)=\frac{s-1}{(s+2)(s+3)(s+4)}$，所有額外極點在 $s=-5$。能否把分子零點 $s=1$ 改成 $s=-1$？</p>
+        <ol>
+          <li><strong>絕對不可以將 RHP 零點 $s=1$ 改成 $s=-1$！</strong>原因：若想在 $T_{R\to Y}(s)=\frac{C_1 G}{1+C_2 G}$ 中消去 $G(s)$ 的 RHP 零點 $s=1$，前饋控制器 $C_1(s)$（或 $C_2$）必須在 $s=1$ 處放置極點進行<strong>RHP 極零點對消（Unstable Pole-Zero Cancellation）</strong>，這會導致控制器內部或對干擾的轉移函數出現 RHP 極點，違反<strong>內部穩定性（Internal Stability）</strong>！</li>
+          <li><strong>正確 2-DOF 設計法：</strong>採用 $C_2(s)=\frac{B(s)}{A(s)}$ 在回授路徑、$C_1(s)=\frac{F(s)}{A(s)}$ 在前饋路徑：
+            $$T_{R\to Y}(s) = \frac{F(s) N_G(s)}{D_G(s)A(s) + N_G(s)B(s)}$$
+            設定 $\deg A = 1$（$A=s+a_0$），解 Diophantine 方程 $D_G A + N_G B = (s+2)(s+3)(s+4)$（因 $\deg(D_G A)=3$，取 $\deg B = 1$ 可得 3 個未知數配 3 次多項式係數），再令 $F(s)=1$（或乘常數增益）即可保留原 RHP 零點 $s-1$ 並達成內部穩定！</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>例題 TF-2（105-1 Q2 考古陷阱）：當 $G(s)=\frac{s}{s^2-4s+3}$ 分子含有 $s=0$ 零點時，追蹤 Step $R$ 發生什麼事？</summary>
+        <p><strong>解析：</strong>$G(s)=\frac{s}{(s-1)(s-3)}$ 在原點 $s=0$ 有一個零點！</p>
+        <ul>
+          <li>若想在 $D_C(s)$ 放入積分器 $\frac{1}{s}$ 來追蹤 Step，開迴路 $G(s)C(s)$ 會在 $s=0$ 發生<strong>極零點對消</strong>，導致直流增益 $T_{R\to Y}(0)=0$，完全無法追蹤 Step！</li>
+          <li><strong>關鍵結論（105-1 Q2 必考觀念）：</strong>當受控體 $G(s)$ 在 $s=0$ 有零點時，<strong>單靠標準單位回授系統無法實現 Step 無穩態誤差追蹤（$T(0)=1$ 與內部穩定性互相矛盾）</strong>；若考題要求拒絕 Step 干擾 $d$ 或追蹤，必須特別檢查 $N_G(0)\neq 0$（一般 Internal Model Principle 成立的前提正是<strong>受控體零點不可與參考訊號／干擾的極點重合</strong>）！</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- SECTION 5: PILLAR 4 - ROBUST CONTROL -->
+    <section id="pillar-robust">
+      <h2>
+        <span>5. 核心四：Robust Control 強健控制（Small-Gain＋參數建模＋RS/RP 證明）</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s5" /> 已讀完本區</label>
+      </h2>
+
+      <table>
+        <thead><tr><th>不確定性模型 (Uncertainty Model)</th><th>受控體表示式 $G$</th><th>等效 $M_\Delta$</th><th>RS 充要條件（$\|\Delta\|_\infty \le 1$）</th><th>RP 充要條件（權重 $W_1$）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Multiplicative（乘性）</strong></td><td>$(1+\Delta W_2)G_0$</td><td>$-W_2 T_0$</td><td>$\|W_2 T_0\|_\infty &lt; 1$</td><td>$|W_1 S_0| + |W_2 T_0| &lt; 1\ \forall\omega$</td></tr>
+          <tr><td><strong>Additive（加性）</strong></td><td>$G_0 + \Delta W_2$</td><td>$-W_2 C S_0$</td><td>$\|W_2 C S_0\|_\infty &lt; 1$</td><td>$|W_1 S_0| + |W_2 C S_0| &lt; 1\ \forall\omega$</td></tr>
+          <tr><td><strong>Feedback（回授型）</strong></td><td>$\dfrac{G_0}{1+\Delta W_2 G_0}$</td><td>$-W_2 G_0 S_0$</td><td>$\|W_2 G_0 S_0\|_\infty &lt; 1$</td><td>對 $|W_1 T|&lt;1$：$|W_1 T_0| + |W_2 G_0 S_0| &lt; 1$</td></tr>
+          <tr><td><strong>Inverse Multiplicative</strong></td><td>$\dfrac{G_0}{1+\Delta W_2}$</td><td>$-W_2 S_0$</td><td>$\|W_2 S_0\|_\infty &lt; 1$</td><td>對 $|W_1 T|&lt;1$：$|W_1 T_0| + |W_2 S_0| &lt; 1$</td></tr>
+          <tr><td><strong>Left Coprime Factor（101-1）</strong></td><td>$(M+\Delta_M)^{-1}(N+\Delta_N)$</td><td>$\begin{bmatrix} K \\ I \end{bmatrix}(I+GK)^{-1}M^{-1}$</td><td>$\left\|\begin{bmatrix} K \\ I \end{bmatrix}S_0 M^{-1}\right\|_\infty \le \frac{1}{\varepsilon}$</td><td>（$M^*M+N^*N=I$，Gap Metric 基礎）</td></tr>
+        </tbody>
+      </table>
+
+      <details open>
+        <summary>例題 RC-1（104-1 Q3(2) 參數化不確定性建模）：$G(s)=\frac{1}{s^2+cs+1},\ c\in[0.3, 0.9]$ 化為 Feedback Uncertainty</summary>
+        <ol>
+          <li><strong>取區間中點為標稱參數：</strong>$c_0 = \frac{0.3+0.9}{2} = 0.6$，變動半徑 $\delta_c = \frac{0.9-0.3}{2} = 0.3$，故 $c = 0.6 + 0.3\Delta$，其中 $|\Delta| \le 1$。</li>
+          <li><strong>取標稱受控體：</strong>$G_0(s) = \frac{1}{s^2+0.6s+1}$。</li>
+          <li><strong>化為 Feedback Uncertainty $G = \frac{G_0}{1 + \Delta W_2 G_0}$：</strong>
+            $$G(s) = \frac{1}{(s^2+0.6s+1) + 0.3\Delta s} = \frac{\frac{1}{s^2+0.6s+1}}{1 + \Delta \cdot (0.3s) \cdot \frac{1}{s^2+0.6s+1}} = \frac{G_0}{1 + \Delta W_2 G_0}$$
+            因此權重為 $\mathbf{W_2(s) = 0.3s}$，$\|\Delta\|_\infty \le 1$。</li>
+          <li><strong>強健穩定充要條件：</strong>$\|W_2 G_0 S_0\|_\infty = \left\|\frac{0.3s}{s^2+0.6s+1+C(s)}\right\|_\infty &lt; 1$（或對無窮大開迴路極限檢驗）。</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>例題 RC-2（261216 / 100-1 Q4 / 104-1 Q3(3) 必考證明模板）：RP 充要條件 4 步驟滿分寫法</summary>
+        <p>以 <strong>Multiplicative Uncertainty</strong> $G=(1+\Delta W_2)G_0,\ \|\Delta\|_\infty\le 1$，要求 $\|W_2 T_0\|_\infty&lt;1$（RS）與 $\|W_1 S\|_\infty&lt;1$（Performance）為例（Additive 只需把 $W_2 T_0$ 換成 $W_2 C S_0$；Feedback 針對 $T$ 只需換成 $W_2 G_0 S_0$）：</p>
+        <ol>
+          <li><strong>展開受擾靈敏度：</strong>$S = \frac{1}{1+(1+\Delta W_2)G_0 K} = \frac{S_0}{1+\Delta W_2 T_0}$。</li>
+          <li><strong>等價轉換：</strong>$|W_1 S_0| + |W_2 T_0| &lt; 1\ \forall\omega \iff |W_2 T_0|&lt;1$ 且 $\frac{|W_1 S_0|}{1-|W_2 T_0|}&lt;1\ \forall\omega$。</li>
+          <li><strong>充分性 ($\Leftarrow$)：</strong>由三角不等式 $1 = |1+\Delta W_2 T_0 - \Delta W_2 T_0| \le |1+\Delta W_2 T_0| + |\Delta W_2 T_0| \le |1+\Delta W_2 T_0| + |W_2 T_0|$，得 $1-|W_2 T_0| \le |1+\Delta W_2 T_0|$，故 $\frac{|W_1 S_0|}{|1+\Delta W_2 T_0|} \le \frac{|W_1 S_0|}{1-|W_2 T_0|} &lt; 1$。</li>
+          <li><strong>必要性 ($\Rightarrow$)：</strong>設 $\left\|\frac{W_1 S_0}{1-|W_2 T_0|}\right\|_\infty$ 在 $\omega=\omega_0$ 取最大值，且 $W_2 T_0(j\omega_0) = r e^{i\theta}$；構造單位圓上最壞擾動 $\Delta = e^{i(\pi-\theta)}$（$\|\Delta\|_\infty=1$），使 $(1+\Delta W_2 T_0)(j\omega_0) = 1 - |W_2 T_0(j\omega_0)|$，反推即得 $\frac{|W_1 S_0|}{1-|W_2 T_0|} &lt; 1$。$\blacksquare$</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- SECTION 6: 9-YEAR ARCHIVE INDEX -->
+    <section id="past-index">
+      <h2>
+        <span>6. 96–105 學年度 9 屆期末考古題型速查表</span>
+        <label class="chk-label"><input type="checkbox" class="study-chk" data-key="s6" /> 已讀完本區</label>
+      </h2>
+      <table>
+        <thead><tr><th>學年度</th><th>Q1（State-Space / SF / Observer）</th><th>Q2（TF Design / IMP / 2-DOF）</th><th>Q3 / Q4 / Q5（Robust / SVD / Balanced）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>96-1</strong></td><td colspan="2">Q1 (40%): $G=\frac{s-3}{s(s-1)}$，1-DOF + $\sin(2t+\theta)$ 干擾 + 2-DOF</td><td>Q2 加法模型 $e^{-sT}$；Q3 右互質分解 $\begin{bmatrix}\Delta_N\\ \Delta_M\end{bmatrix}$；Q4 Balanced Realization</td></tr>
+          <tr><td><strong>97-1</strong></td><td colspan="2">[1] $G=\frac{s+1}{s(s-2)}$ 最小階+Ramp；[2] $G=\frac{s-1}{s-2}$ 2-DOF+Ramp</td><td>[3] $H_\infty$ 空間與範數計算：$e^{-s},\ e^s,\ \frac{1}{s^2+s+1}$（正解 $\frac{2}{\sqrt{3}}$）</td></tr>
+          <tr><td><strong>98-1</strong></td><td>Q5 (10%): $(A,B,C)$ 穩定/可控/可觀/能否SF與Observer</td><td>Q1 $G=\frac{s+2}{s^2-1}$ Step；Q2 2-DOF</td><td>Q3 Feedback + 左互質；Q4 $\left\|\frac{as+b}{cs+d}\right\|_\infty$ 參數化建模</td></tr>
+          <tr><td><strong>99-1</strong></td><td>—</td><td>Q1–Q3: $G=\frac{s+3}{s(s-1)(s-2)}$、$\sin(2t)$ 干擾、2-DOF</td><td>Q4–Q6: $K\in(1,5)$ 乘性、$c=1+0.1\Delta$ 回授、求最大 $\varepsilon$</td></tr>
+          <tr><td><strong>100-1</strong></td><td>Q1 (20%): CCF + $x(t)$ + 可觀性 + <strong>State Feedback</strong></td><td>Q2 (40%): $G=\frac{s+3}{(s-1)(s-2)}$ 4小題（Step/$\sin(t)$/2-DOF）</td><td>Q3 (25%) 4 大不確定性；Q4 (15%) <strong>Additive RP 證明</strong></td></tr>
+          <tr><td><strong>101-1</strong></td><td>Q1 (20%): OCF + $x(t)$ + 可控性 + <strong>Observer</strong></td><td>Q2 (30%): $G=\frac{s-1}{(s+1)(s-2)}$ + <strong>RHP 零點不可移</strong></td><td>Q3 左互質；<strong>Q4 (10%) SVD $\sigma_i\ge 0$ 證明</strong>；Q5 Balanced</td></tr>
+          <tr><td><strong>103-1</strong></td><td>Q1 (30%): 雙質量建模 + <strong>$F=-KX$ $t_s&lt;4$s 設計</strong></td><td>Q2 (30%): $G=\frac{1}{(s+1)(s+2)}$ 最小階 + 2-DOF</td><td>Q3 (40%): $c\in(0.2,0.4)$ 比較 Multiplicative vs Feedback 保守性</td></tr>
+          <tr><td><strong>104-1</strong></td><td>Q1 (30%): MIMO 最小實現 + <strong>SF</strong> + <strong>Observer</strong></td><td>Q2 (35%): $G=\frac{1}{s-1}$ 2-DOF + Step 干擾 + <strong>$\sin(t)$ 雜訊</strong></td><td>Q3 (35%): $c\in[0.3,0.9]$ Feedback 建模 + <strong>Feedback RP 證明</strong></td></tr>
+          <tr><td><strong>105-1</strong></td><td>Q1 (35%): 不可控非最小系統 $\to$ Kalman $\to$ <strong>SF</strong></td><td>Q2 (30%): $G=\frac{s}{s^2-4s+3}$（$s=0$ 零點陷阱）+ 2-DOF</td><td>Q3 (35%): $b_1\in[0.9,1.1], b_0\in[1.8,2.2]$ 乘性權重 $W_2$ + 根軌跡重根</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 7: MOCK EXAM -->
+    <section id="mock-exam">
+      <h2>
+        <span>7. 2026 期末考全真模擬考（總分 100 分｜限時 100 分鐘）</span>
+      </h2>
+
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:0.82rem;color:#94a3b8;">模擬考倒數計時器 (100:00)</div>
+          <div class="timer-clock" id="timer-display">100:00</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startTimer()">▶ 開始作答</button>
+          <button class="btn" onclick="pauseTimer()">⏸ 暫停</button>
+          <button class="btn" onclick="resetTimer()">↺ 重設 100 分</button>
+          <button class="btn" onclick="toggleAllMock(true)">📖 全部展開詳解</button>
+          <button class="btn" onclick="toggleAllMock(false)">🙈 全部收合詳解</button>
+        </div>
+      </div>
+
+      <!-- MOCK Q1 -->
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge badge-red">第 1 題（20%）— 教授明示必考：Singular Value &amp; SVD</span>
+        <p>考慮 $2\times 2$ MIMO 傳遞函數矩陣 $G(s) = \frac{1}{s+1}\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}$。</p>
+        <ol>
+          <li><strong>(8%)</strong> 對任意複數矩陣 $A\in\mathbb{C}^{m\times n}$，證明其最大奇異值滿足三角不等式上界：$\bar{\sigma}(A+B) \le \bar{\sigma}(A) + \bar{\sigma}(B)$，並說明 $\sigma_i(A) = \sqrt{\lambda_i(A^* A)} \ge 0$。</li>
+          <li><strong>(6%)</strong> 分別計算 $G(j\omega)$ 在 $\omega = 0$ 與 $\omega = 1$ 時的所有奇異值（$\bar{\sigma},\ \underline{\sigma}$）與條件數 $\kappa(G(j\omega))$。</li>
+          <li><strong>(6%)</strong> 求 $\|G\|_\infty$；並回答：僅看 $G(0)$ 的特徵值皆為 $1$，能否推論最大方向增益為 $1$？為什麼？</li>
+        </ol>
+        <details class="mock-sol">
+          <summary>🔍 查看第 1 題滿分詳解與配分標準</summary>
+          <ol>
+            <li><strong>(8 分) 證明：</strong>
+              <ul>
+                <li>由 SVD $A=U\Sigma V^*$ 得 $A^*A = V(\Sigma^T\Sigma)V^*$（相似對角化），故 $\lambda_i(A^*A)=\sigma_i^2$；又對特徵向量 $v_i\neq 0$，Rayleigh 商 $\lambda_i = \frac{\|Av_i\|_2^2}{\|v_i\|_2^2} \ge 0 \implies \sigma_i = \sqrt{\lambda_i(A^*A)} \ge 0$。（4 分）</li>
+                <li>對任意 $\|x\|_2=1$，$\|(A+B)x\|_2 \le \|Ax\|_2 + \|Bx\|_2 \le \bar{\sigma}(A)+\bar{\sigma}(B)$，取 $\sup_{\|x\|_2=1}$ 即得 $\bar{\sigma}(A+B) \le \bar{\sigma}(A)+\bar{\sigma}(B)$。（4 分）</li>
+              </ul>
+            </li>
+            <li><strong>(6 分) 計算 $\omega=0$ 與 $\omega=1$：</strong>
+              <ul>
+                <li>令 $M_0 = \begin{bmatrix}1 &amp; 1 \\ 0 &amp; 1\end{bmatrix}$，則 $M_0^* M_0 = \begin{bmatrix}1 &amp; 1 \\ 1 &amp; 2\end{bmatrix}$。解 $\lambda^2 - 3\lambda + 1 = 0 \implies \lambda_{1,2} = \frac{3\pm\sqrt{5}}{2}$，故：
+                  $$\omega=0:\ \bar{\sigma}(G(0)) = \frac{\sqrt{5}+1}{2} \approx 1.618, \quad \underline{\sigma}(G(0)) = \frac{\sqrt{5}-1}{2} \approx 0.618, \quad \kappa = \frac{3+\sqrt{5}}{2} \approx 2.618$$</li>
+                <li>$\omega=1$ 時，$G(j1) = \frac{1}{1+j}M_0$，因純量模長 $|\frac{1}{1+j}|=\frac{1}{\sqrt{2}}$（性質 (1)）：
+                  $$\bar{\sigma}(G(j1)) = \frac{\sqrt{5}+1}{2\sqrt{2}} \approx 1.144, \quad \underline{\sigma}(G(j1)) = \frac{\sqrt{5}-1}{2\sqrt{2}} \approx 0.437, \quad \kappa = \frac{3+\sqrt{5}}{2} \approx 2.618$$</li>
+              </ul>
+            </li>
+            <li><strong>(6 分) $\|G\|_\infty$ 與特徵值陷阱：</strong>
+              $\|G\|_\infty = \sup_\omega \frac{1}{\sqrt{1+\omega^2}}\bar{\sigma}(M_0) = \frac{\sqrt{5}+1}{2} \approx 1.618$（發生於 $\omega=0$）。<strong>不能</strong>僅看特徵值 $\lambda(G(0))=1$ 就以為增益是 $1$，因為非正規矩陣（Non-normal Matrix）在不同輸入方向會有耦合放大效應，真實最大增益是 $\bar{\sigma} \approx 1.618$。</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- MOCK Q2 -->
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge badge-red">第 2 題（25%）— 教授明示必考：State Feedback vs. Transfer Function Design</span>
+        <p>考慮不穩定受控體 $G(s) = \frac{1}{s(s-2)}$。</p>
+        <ol>
+          <li><strong>(7%)</strong> 寫出 $G(s)$ 的 Controller Canonical Form $(A,B,C)$，檢驗可控性與可觀測性，並設計狀態回授增益 $u = -Kx$ 使閉迴路極點位於 $s = -2,\ -2$。</li>
+          <li><strong>(7%)</strong> 若狀態不可量測，設計全階狀態估測器（Observer）使估測器極點位於 $s = -4,\ -4$，並求等效動態補償器 $C_{obs}(s)$。</li>
+          <li><strong>(6%)</strong> 改用 1-DOF 傳遞函數設計（Diophantine 方程），求最小階控制器 $C(s)$ 使所有閉迴路極點皆位於 $s = -2$。</li>
+          <li><strong>(5%)</strong> 比較上述第 (1) 小題（純 State Feedback）、第 (2) 小題（Observer-based）與第 (3) 小題（1-DOF TF）在<strong>控制器階數</strong>與<strong>閉迴路零點</strong>上的差異。</li>
+        </ol>
+        <details class="mock-sol">
+          <summary>🔍 查看第 2 題滿分詳解（SymPy 驗證無誤）</summary>
+          <ol>
+            <li><strong>(7 分) CCF 與 State Feedback：</strong>
+              $G(s) = \frac{1}{s^2-2s} \implies A = \begin{bmatrix}0 &amp; 1 \\ 0 &amp; 2\end{bmatrix},\ B = \begin{bmatrix}0 \\ 1\end{bmatrix},\ C = \begin{bmatrix}1 &amp; 0\end{bmatrix}$。
+              可控矩陣 $\mathcal{C}=[B\ \ AB]=\begin{bmatrix}0 &amp; 1 \\ 1 &amp; 2\end{bmatrix}$（rank $=2$ 可控）；可觀矩陣 $\mathcal{O}=\begin{bmatrix}C \\ CA\end{bmatrix}=I_2$（rank $=2$ 可觀）。
+              目標特徵多項式 $(s+2)^2 = s^2+4s+4$，比較 $\det(sI-(A-BK)) = s^2+(k_2-2)s+k_1$，得 $\mathbf{K = [4\ \ 6]}$。</li>
+            <li><strong>(7 分) Observer 與等效補償器：</strong>
+              目標 $\det(sI-(A-LC)) = (s+4)^2 = s^2+8s+16$。計算 $A-LC = \begin{bmatrix}-l_1 &amp; 1 \\ -l_2 &amp; 2\end{bmatrix}$，特徵多項式 $s^2+(l_1-2)s+(l_2-2l_1)=s^2+8s+16$，得 $l_1=10,\ l_2=36 \implies \mathbf{L = [10\ \ 36]^T}$。
+              等效負回授補償器：$C_{obs}(s) = K(sI-A+BK+LC)^{-1}L = \mathbf{\frac{256s+64}{s^2+14s+80}}$（$= \frac{64(4s+1)}{s^2+14s+80}$）。</li>
+            <li><strong>(6 分) 1-DOF Diophantine：</strong>
+              $n=2 \implies m_{\min}=n-1=1$，設 $C(s)=\frac{b_1 s+b_0}{s+a_0}$，目標 $(s+2)^3 = s^3+6s^2+12s+8$：
+              $$(s^2-2s)(s+a_0) + (b_1 s+b_0) = s^3 + (a_0-2)s^2 + (b_1-2a_0)s + b_0 = s^3+6s^2+12s+8$$
+              得 $a_0=8,\ b_1=28,\ b_0=8 \implies \mathbf{C(s) = \frac{28s+8}{s+8}}$。</li>
+            <li><strong>(5 分) 核心比較：</strong>
+              (1) 純 State Feedback 為 <strong>0 階</strong>靜態增益，<strong>不產生額外零點</strong>（$T_{r\to y}=\frac{1}{(s+2)^2}$）；(2) 加全階 Observer 後等效為 <strong>2 階</strong>補償器（總極點 4 個），且從 $r$ 到 $y$ 若將 $r$ 加在外部參考位置亦會受 $C_{obs}(s)$ 零點或極點影響；(3) 1-DOF 只需 <strong>1 階</strong>控制器（總極點 3 個），但分子 $28s+8$ 引入了額外左半平面零點 $s=-8/28$。</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- MOCK Q3 -->
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge badge-blue">第 3 題（20%）— Internal Model Principle ＋ 2-DOF ＋ RHP 零點</span>
+        <ol>
+          <li><strong>(12%)</strong> 考慮標準單位負回授系統，$G(s)=\frac{1}{s(s-1)}$。設計最小階控制器 $C(s)$，使所有閉迴路極點皆位於 $s=-2$，且能對單位步階輸入 $R$ 無穩態誤差追蹤，同時完全拒絕輸入端正弦干擾 $d(t)=\sin(t)$。</li>
+          <li><strong>(8%)</strong> 現改考慮 $G(s)=\frac{s-1}{s-2}$，請設計一個 2-DOF 控制架構（標明 $C_1(s),\ C_2(s)$）使閉迴路轉移函數為 $T_{R\to Y}(s) = \frac{-4(s-1)}{(s+2)^2}$；並說明能否將 $T_{R\to Y}(s)$ 分子中的 $(s-1)$ 改為 $(s+1)$？</li>
+        </ol>
+        <details class="mock-sol">
+          <summary>🔍 查看第 3 題滿分詳解（SymPy 驗證無誤）</summary>
+          <ol>
+            <li><strong>(12 分) IMP + Diophantine：</strong>
+              $G$ 分母已有 $s$（天然滿足 Step 追蹤），但拒絕輸入端干擾 $d(t)=\sin(t)$ 時，$G(s)S(s)$ 分子不含 $D_G$，故<strong>必須在 $D_C(s)$ 補上 $s^2+1$（2 階）</strong>！
+              最小階數：$m = (n-1)+2 = 1+2 = 3$。設 $C(s) = \frac{b_3 s^3+b_2 s^2+b_1 s+b_0}{(s+a_0)(s^2+1)}$，目標特徵多項式 $(s+2)^5 = s^5+10s^4+40s^3+80s^2+80s+32$：
+              $$s(s-1)(s+a_0)(s^2+1) + (b_3 s^3+b_2 s^2+b_1 s+b_0) = s^5+10s^4+40s^3+80s^2+80s+32$$
+              展開左側高次項：$s(s-1)(s+a_0)(s^2+1) = s^5 + (a_0-1)s^4 + (1-a_0)s^3 + (a_0-1)s^2 - a_0 s$。比較係數：
+              $a_0-1=10 \implies a_0=11$；
+              $s^3: (1-11)+b_3=40 \implies b_3=50$；
+              $s^2: (11-1)+b_2=80 \implies b_2=70$；
+              $s^1: -11+b_1=80 \implies b_1=91$；
+              $s^0: b_0=32$。
+              $$\implies \mathbf{C(s) = \frac{50s^3 + 70s^2 + 91s + 32}{(s+11)(s^2+1)}}$$</li>
+            <li><strong>(8 分) 2-DOF 與 RHP 零點限制：</strong>
+              設 $C_2(s)=\frac{b_0}{s+a_0}$ 在回授路徑、$C_1(s)=\frac{f_0}{s+a_0}$ 在前饋路徑，則 $T_{R\to Y}(s)=\frac{f_0(s-1)}{(s-2)(s+a_0)+b_0(s-1)}$。令分母等於 $(s+2)^2=s^2+4s+4$：
+              $a_0-2+b_0=4$ 且 $-2a_0-b_0=4 \implies a_0=-10,\ b_0=16$，再取 $f_0=-4$。故 $\mathbf{C_2(s)=\frac{16}{s-10},\ C_1(s)=\frac{-4}{s-10}}$（$T_{R\to Y}(0)=1$ 無步階穩態誤差）。
+              <strong>不可</strong>將分子 $(s-1)$ 改為 $(s+1)$，因為消去 RHP 零點 $s=1$ 需要不穩定的極零點對消，會破壞系統的<strong>內部穩定性</strong>。</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- MOCK Q4 -->
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge badge-purple">第 4 題（20%）— 參數不確定性建模 ＋ Small-Gain Theorem</span>
+        <p>考慮單位負回授系統，受控體為 $G(s) = \frac{1}{s^2 + c s + 1}$，其中阻尼係數 $c \in [0.4,\ 1.2]$。</p>
+        <ol>
+          <li><strong>(5%)</strong> 敘述 Small-Gain Theorem（小增益定理）。</li>
+          <li><strong>(8%)</strong> 取標稱受控體 $G_0(s)=\frac{1}{s^2+0.8s+1}$，將 $G(s)$ 表示為迴授不確定性模型 $G(s) = \frac{G_0(s)}{1 + \Delta(s) W_2(s) G_0(s)}$（其中 $\|\Delta\|_\infty \le 1$），求權重 $W_2(s)$ 並推導強健穩定（RS）充要條件。</li>
+          <li><strong>(7%)</strong> 若採用比例控制器 $C(s)=2$，檢驗該閉迴路系統是否滿足強健穩定？</li>
+        </ol>
+        <details class="mock-sol">
+          <summary>🔍 查看第 4 題滿分詳解</summary>
+          <ol>
+            <li><strong>(5 分) Small-Gain Theorem：</strong>設 $M, \Delta \in \mathcal{H}_\infty$ 組成回授迴路，對所有滿足 $\|\Delta\|_\infty \le 1$（或 $&lt;\epsilon$）的不確定性皆內部穩定之充要條件為 $\|M\|_\infty &lt; 1$（或 $\le 1/\epsilon$）。</li>
+            <li><strong>(8 分) 參數化建模與 RS 條件：</strong>
+              $c = 0.8 + 0.4\Delta$（$|\Delta|\le 1$），故 $G = \frac{1}{(s^2+0.8s+1) + 0.4\Delta s} = \frac{G_0}{1 + \Delta (0.4s) G_0}$，得 $\mathbf{W_2(s)=0.4s}$。
+              強健穩定充要條件為 $\mathbf{\|W_2 G_0 S_0\|_\infty &lt; 1}$，其中 $S_0 = \frac{1}{1+G_0 C}$。</li>
+            <li><strong>(7 分) 檢驗 $C(s)=2$：</strong>
+              $$W_2 G_0 S_0 = \frac{0.4s}{s^2+0.8s+1+2} = \frac{0.4s}{s^2+0.8s+3}$$
+              於 $s=j\omega$ 處，$|W_2 G_0 S_0(j\omega)| = \frac{0.4\omega}{\sqrt{(3-\omega^2)^2 + (0.8\omega)^2}} \le \frac{0.4\omega}{0.8\omega} = 0.5$（最大值 $0.5$ 發生於 $\omega=\sqrt{3}$）。因為 $\|W_2 G_0 S_0\|_\infty = \mathbf{0.5 &lt; 1}$，所以系統<strong>滿足強健穩定</strong>！</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- MOCK Q5 -->
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge badge-amber">第 5 題（15%）— Robust Performance 充要條件嚴格證明</span>
+        <p>考慮單位負回授系統，受控體具有加法不確定性（Additive Uncertainty）$G = G_0 + \Delta W_2$，其中 $\Delta \in \mathcal{H}_\infty$ 且 $\|\Delta\|_\infty \le 1$。假設標稱系統穩定，且強健穩定條件 $\|W_2 C S_0\|_\infty &lt; 1$ 成立。若性能要求為 $\|W_1 S\|_\infty &lt; 1$（$S=\frac{1}{1+GC}$），請證明強健性能（Robust Performance）的充要條件為：</p>
+        <div class="math-box">$$\|\,|W_1 S_0| + |W_2 C S_0|\,\|_\infty &lt; 1 \quad \Longleftrightarrow \quad |W_1 S_0| + |W_2 C S_0| &lt; 1,\ \forall\omega$$</div>
+        <details class="mock-sol">
+          <summary>🔍 查看第 5 題滿分證明（雙向充分＋必要性）</summary>
+          <ol>
+            <li><strong>展開受擾靈敏度：</strong>$S = \frac{1}{1+(G_0+\Delta W_2)C} = \frac{S_0}{1+\Delta W_2 C S_0}$，故 $\|W_1 S\|_\infty &lt; 1 \iff \left|\frac{W_1 S_0}{1+\Delta W_2 C S_0}\right| &lt; 1\ \forall\omega$。</li>
+            <li><strong>等價轉換：</strong>因 $|W_2 C S_0|&lt;1$，欲證目標等價於 $|W_1 S_0| + |W_2 C S_0| &lt; 1 \iff \frac{|W_1 S_0|}{1-|W_2 C S_0|} &lt; 1\ \forall\omega$。</li>
+            <li><strong>充分性 ($\Leftarrow$)：</strong>若 $\frac{|W_1 S_0|}{1-|W_2 C S_0|} &lt; 1$，由三角不等式 $|1+\Delta W_2 C S_0| \ge 1 - |\Delta W_2 C S_0| \ge 1 - |W_2 C S_0| &gt; 0$，立即得 $\left|\frac{W_1 S_0}{1+\Delta W_2 C S_0}\right| \le \frac{|W_1 S_0|}{1-|W_2 C S_0|} &lt; 1$。</li>
+            <li><strong>必要性 ($\Rightarrow$)：</strong>設 $\left\|\frac{W_1 S_0}{1-|W_2 C S_0|}\right\|_\infty$ 於 $\omega=\omega_0$ 取最大值，且 $W_2 C S_0(j\omega_0) = r e^{i\theta}$；構造滿足 $\|\Delta\|_\infty=1$ 的最壞擾動 $\Delta = e^{i(\pi-\theta)}$，使 $(1+\Delta W_2 C S_0)(j\omega_0) = 1 - |W_2 C S_0(j\omega_0)|$，則：
+              $$\left\|\frac{W_1 S_0}{1-|W_2 C S_0|}\right\|_\infty = \frac{|W_1 S_0|}{1-|W_2 C S_0|}(j\omega_0) = \left|\frac{W_1 S_0}{1+\Delta W_2 C S_0}(j\omega_0)\right| \le \left\|\frac{W_1 S_0}{1+\Delta W_2 C S_0}\right\|_\infty &lt; 1 \quad \blacksquare$$</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Progress persistence
+  const chks = document.querySelectorAll('.study-chk');
+  const progText = document.getElementById('prog-text');
+  const progFill = document.getElementById('prog-fill');
+  function updateProgress() {
+    let done = 0;
+    chks.forEach(c => { if (c.checked) done++; });
+    progText.textContent = done + ' / ' + chks.length;
+    progFill.style.width = (done / chks.length * 100) + '%';
+  }
+  chks.forEach(c => {
+    const k = 'lcs_final_' + c.dataset.key;
+    c.checked = localStorage.getItem(k) === '1';
+    c.addEventListener('change', () => {
+      localStorage.setItem(k, c.checked ? '1' : '0');
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  // Mock Exam 100-min Timer
+  let totalSec = 100 * 60, timerId = null;
+  const disp = document.getElementById('timer-display');
+  function renderTime() {
+    const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const s = String(totalSec % 60).padStart(2, '0');
+    disp.textContent = m + ':' + s;
+  }
+  function startTimer() {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      if (totalSec > 0) { totalSec--; renderTime(); }
+      else { clearInterval(timerId); timerId = null; alert('⏰ 100 分鐘模擬考時間到！'); }
+    }, 1000);
+  }
+  function pauseTimer() { clearInterval(timerId); timerId = null; }
+  function resetTimer() { pauseTimer(); totalSec = 100 * 60; renderTime(); }
+  function toggleAllMock(open) {
+    document.querySelectorAll('details.mock-sol').forEach(d => { d.open = open; });
+  }
+</script>
+</body>
+</html>
